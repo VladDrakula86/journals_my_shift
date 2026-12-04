@@ -121,6 +121,9 @@ label.r{display:flex;gap:8px;align-items:center;margin:4px 0}label.r input[type=
 .kfl{display:flex;gap:8px;align-items:center;margin:4px 0;flex-wrap:wrap}.kfl span{min-width:210px;font-size:13px;opacity:.9}.kfl input{flex:1;min-width:200px}
 .pp{width:100%;flex:1}.ppl{max-height:160px;overflow:auto;display:flex;flex-wrap:wrap;gap:4px 12px;padding:6px;border:1px solid #8884;border-radius:8px;margin:4px 0}.ppsel{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
 #accts details{margin:10px 0}#accts summary{cursor:pointer;padding:6px 0}#accts table{width:100%;border-collapse:collapse}#accts td,#accts th{padding:4px 6px;text-align:left;vertical-align:middle}
+.row.tab>div{padding:0 4px;font-size:16px;line-height:var(--rh);border-right:1px solid #6b829977;overflow-wrap:anywhere;white-space:pre-wrap;min-width:0}
+.row.tab>div:last-child{border-right:0}.row.tab.tall{min-height:calc(var(--rh)*2)}.row.tab.mine:hover{background:#ffe9a855}
+.ph.tabh{height:calc(var(--rh)*2);font-size:9px;line-height:1.05;margin-left:22px;margin-right:22px}.ph.tabh div{padding:1px 2px}
 </style></head><body><aside id="pres" hidden><div class="pt">Актив сайта</div>
  <div class="pc"><span class="dot on"></span> <span>Сейчас на сайте:</span> <b id="pcnt">0</b></div>
  <div id="plist2"></div>
@@ -191,13 +194,13 @@ label.r{display:flex;gap:8px;align-items:center;margin:4px 0}label.r input[type=
   <p id="accm" class="hint"></p><button id="acc">Подтвердить</button></div>
  <div id="composer" class="card" hidden>
   <div class="hint" id="cinfo"></div>
-  <div class="g">Ручка: <span id="inks"></span> &nbsp; Время:
-   <select id="th"></select>:<select id="tmn"></select>:<select id="ts"></select> <button class="ghost" id="now">сейчас</button></div>
+  <div class="g">Ручка: <span id="inks"></span><span id="tmw"> &nbsp; Время:
+   <select id="th"></select>:<select id="tmn"></select>:<select id="ts"></select> <button class="ghost" id="now">сейчас</button></span></div>
   <div class="g">Место записи: <b id="pickt">продолжение после предыдущей записи</b> <button class="ghost" id="pickc" hidden>сбросить</button></div>
   <div id="kf"></div>
   <textarea id="tx" rows="3" style="width:100%" placeholder="Текст записи… (Enter — новая строка, пробелы сохраняются)"></textarea>
-  <div class="g"><button class="ghost fmt" data-t="tx" data-k="_">xₙ нижний индекс</button><button class="ghost fmt" data-t="tx" data-k="^">xⁿ верхний индекс</button><span class="hint">пример: ^{235}_{92}U</span></div>
-  <div class="g"><button class="ghost" id="vzb">+ Виза / замечание</button></div>
+  <div class="g" id="fmtrow"><button class="ghost fmt" data-t="tx" data-k="_">xₙ нижний индекс</button><button class="ghost fmt" data-t="tx" data-k="^">xⁿ верхний индекс</button><span class="hint">пример: ^{235}_{92}U</span></div>
+  <div class="g" id="vzrow"><button class="ghost" id="vzb">+ Виза / замечание</button></div>
   <div id="vzbox" hidden><textarea id="vz" rows="2" style="width:100%" placeholder="Визы, замечания…"></textarea>
    <div class="g"><button class="ghost" id="vzc">Отмена</button></div></div>
   <div class="g"><button id="add">Добавить запись</button><span id="rspw">Ответственный по смене: <select id="rsp"></select><button class="ghost" id="close">Завершить смену</button></span></div>
@@ -245,6 +248,7 @@ label.r{display:flex;gap:8px;align-items:center;margin:4px 0}label.r input[type=
 </dialog>
 <dialog id="ed"><b>Редактирование записи</b>
  <div class="g">Время: <select id="eh"></select>:<select id="em"></select>:<select id="es"></select></div>
+ <div id="etab"></div>
  <div id="etxrow"><textarea id="etx" rows="4" style="width:100%" placeholder="Текст записи"></textarea></div>
  <div class="g"><button class="ghost fmt" data-t="etx" data-k="_">xₙ</button><button class="ghost fmt" data-t="etx" data-k="^">xⁿ</button><span class="hint">индексы: _{0}, ^{2}</span></div>
  <textarea id="evz" rows="2" style="width:100%" placeholder="Визы, замечания"></textarea>
@@ -342,7 +346,7 @@ function renderBar(){
  $("ownh").hidden=!approved();$("jset").hidden=!isOwner;$("xb").hidden=!isOwner;$("jnew").hidden=!isOwner;
  if(!approved()){$("msg").textContent="Ожидайте подтверждения владельцем журнала — записывать пока нельзя.";$("msg").dataset.w="1"}
  else if($("msg").dataset.w){$("msg").textContent="";delete $("msg").dataset.w}
- $("newb").hidden=!canNew()||!!(J&&J.offshift);
+ $("newb").hidden=!canNew()||flat();
 }
 const nm=x=>String(x||"").toLowerCase().replace(/[\s.,]/g,"");
 const av=(p,z=28)=>p&&p.avatar?`<img src="${p.avatar}" width="${z}" height="${z}" style="border-radius:50%;object-fit:cover;vertical-align:middle" alt="">`:`<span style="display:inline-block;width:${z}px;height:${z}px;border-radius:50%;background:#8a7d66;color:#fff;text-align:center;line-height:${z}px;font-size:${Math.round(z*.5)}px;vertical-align:middle">${esc(((p&&p.name)||"?")[0]||"?")}</span>`;
@@ -485,8 +489,11 @@ $("docs").onclick=e=>{const b=e.target.closest("button");if(!b)return;
    fail((await sb.from("documents").insert({title,path,size:f.size})).error);toast("Документ загружен");await loadDocs()}finally{b.disabled=false}})};
 const hhmm=ms=>{const d=new Date(ms);return pad(d.getHours())+":"+pad(d.getMinutes())};
 function banner(l){
- if(J&&J.offshift){const w=Object.keys(prof).filter(i=>roles[i]?.approved&&(J.editPos||[]).includes(roles[i]?.position));
-  return`<b>Журнал вне смены</b><div class="g"><span>Право записи имеют:</span>${w.length?w.map(i=>`<span class="chip2">${av(prof[i],22)} ${esc(prof[i].name)}</span>`).join(" "):"<span>только владелец</span>"}</div>`}
+ if(J&&flat()){const si=(schedInfo()||{}).team,ep=J.editPos||[];
+  const w=Object.keys(prof).filter(i=>{const r=roles[i]||{},p=prof[i];if(!r.approved)return false;
+   if(J.offshift)return ep.includes(r.position);
+   return(!ep.length||ep.includes(r.position))&&p.team&&p.team===si&&p.deptId&&p.deptId===J.deptId});
+  return`<b>${J.offshift?"Журнал вне смены":"Журнал без сдачи и приёма смены"}</b>${!J.offshift&&si?` · <span>Смена по графику:</span> <b style="color:var(--acc)">${esc(si)}</b>`:""}<div class="g"><span>Право записи имеют:</span>${w.length?w.map(i=>`<span class="chip2">${av(prof[i],22)} ${esc(prof[i].name)}</span>`).join(" "):"<span>только владелец</span>"}</div>`}
  if(!l)return `<span>Смена не открыта</span>`+schedLine(l);
  const st=!l.closed?"открыта":l.accBy?"принята":"ожидает приёма";
  let h=`<b>Текущая смена:</b> <b style="color:var(--acc)">${esc(l.team||"—")}</b> · <span>Смена №${esc(l.num)} от ${esc(fmt(l))}</span> · <span>${st}</span>`;
@@ -495,7 +502,8 @@ function banner(l){
  return h+schedLine(l)}
 const canUp=()=>isOwner||/(^|[^а-яёіїєґa-z])гис([^а-яёіїєґa-z]|$)|генеральн\S*\s+директор/i.test((roles[uid]||{}).position||"");
 const offOk=()=>!!(J&&J.editPos&&J.editPos.length&&J.editPos.includes(myPos()));
-const canWrite=()=>isOwner||(approved()&&(J&&J.offshift?offOk():onShift()));
+const tabOk=()=>{const m=prof[uid]||{},si=schedInfo();return!!(m.team&&si&&si.team&&m.team===si.team&&m.deptId&&m.deptId===J.deptId&&okEdit())};
+const canWrite=()=>isOwner||(approved()&&(J&&J.offshift?offOk():(isTab()?tabOk():onShift())));
 const canEdit=by=>isOwner||(by===uid&&canWrite());
 const canMine=by=>isOwner||(!!by&&by===uid&&approved());
 const shade=(h,a)=>{const n=parseInt(h.slice(1),16),c=x=>Math.max(0,Math.min(255,x)).toString(16).padStart(2,"0");return"#"+[(n>>16)+a,(n>>8&255)+a,(n&255)+a].map(c).join("")};
@@ -515,14 +523,16 @@ const stOf=(u,k)=>`font-family:'${fontOf(u)}';color:${INKS[k||0]}`;
 const shg=(s,w)=>({sgV:s[w+"SgV"],sgS:s[w+"SgS"],sgX:s[w+"SgX"],sgY:s[w+"SgY"],nosg:s[w+"NoSg"]});
 const hm=(h,m,f)=>h==null?`${esc(f)}<sup>00</sup>`:`${+h}<sup>${esc(m)}</sup>`;
 function blocks(){
- const out=[],A=(m,g,at,id)=>out.push({m,g,at,id});
+ const out=[],A=(m,g,at,id)=>out.push({m,g,at,id});let no=0;
  [...shifts].sort((a,b)=>a.createdAt-b.createdAt).forEach(s=>{
   const st=stOf(s.by,s.ink),sa=`data-s="${s.id}"`,mc=canEdit(s.by)?"mine":"";
-  if(J.offshift){entries.filter(e=>e.shift===s.id).sort((a,b)=>a.ts-b.ts).forEach(e=>A(row(stOf(e.uid,e.ink),`${sdate(e.ts)}<br>${esc(e.time)}`,(e.type==="sign"?"":rich(e.text))+sgOf(prof[e.sgBy||e.uid],e),rich(e.vz||""),canEdit(e.uid)?"mine":"",`data-e="${e.id}"`),1,e.at,e.id));return}
+  if(flat()){entries.filter(e=>e.shift===s.id).sort((a,b)=>a.ts-b.ts).forEach(e=>{
+   if(isTab()&&tabVals(e))A(tabRow(e,prof[e.sgBy||e.uid],e,++no),1,e.at,e.id);
+   else A(row(stOf(e.uid,e.ink),`${sdate(e.ts)}<br>${esc(e.time)}`,(e.type==="sign"?"":rich(txOf(e)))+sgOf(prof[e.sgBy||e.uid],e),rich(e.vz||""),canEdit(e.uid)?"mine":"",`data-e="${e.id}"`),1,e.at,e.id)});return}
   A(row(st,`${esc(s.d)}.${esc(s.m)}.${esc(s.y)}`,`Смена №${esc(s.num)} с ${hm(s.fh,s.fm,s.f)} до ${hm(s.uh,s.um,s.to)}`,"","ctr "+mc,sa),1,s.at);
   s.crew.forEach(c=>A(row(st,"",`${esc(c.pos)} ${esc(c.name)}`,"","ctr "+mc,sa),0));
   entries.filter(e=>e.shift===s.id).sort((a,b)=>ekey(a,s)-ekey(b,s)||a.ts-b.ts).forEach(e=>
-   A(row(stOf(e.uid,e.ink),esc(e.time),(e.type==="sign"?"":rich(e.text))+sgOf(prof[e.sgBy||e.uid],e),rich(e.vz||""),canEdit(e.uid)?"mine":"",`data-e="${e.id}"`),1,e.at,e.id));
+   A(row(stOf(e.uid,e.ink),esc(e.time),(e.type==="sign"?"":rich(txOf(e)))+sgOf(prof[e.sgBy||e.uid],e),rich(e.vz||""),canEdit(e.uid)?"mine":"",`data-e="${e.id}"`),1,e.at,e.id));
   if(s.closed){
    A(row(stOf(s.handBy,s.handInk),"",`${esc(s.handLabel||"Смену сдал:")} ${esc(s.handName||prof[s.handBy]?.name)}`+sgOf(prof[s.handBy],shg(s,"hand")),"","ctr big "+(canMine(s.handBy)?"mine":""),`data-s="${s.id}" data-h="hand"`),1);
    A(row(stOf(s.accBy||s.handBy,s.accBy?s.accInk:s.handInk),"",`${esc(s.accLabel||"Смену принял:")} ${s.accBy?esc(s.accName||prof[s.accBy]?.name):""}`+(s.accBy?sgOf(prof[s.accBy],shg(s,"acc")):""),"","ctr big "+((isOwner||(s.accBy&&canMine(s.accBy)))?"mine":""),`data-s="${s.id}" data-h="acc"`),0);
@@ -564,7 +574,7 @@ function renderBook(){
  nPages=pages.length;m.innerHTML="";
  if(used>maxp())$("msg").textContent=`Журнал заполнен: записи вышли за ${maxp()} страниц.`;
  if(pg>nPages)pg=nPages;if(pg<(isWide()?1:0))pg=isWide()?1:0;
- const kh=(KINDS[J.kind]||KINDS.oper).h,hd=`<div class="ph"><div>${kh[0]}</div><div>${kh[1]}</div><div>${kh[2]}</div></div>`;
+ const kh=(KINDS[J.kind]||KINDS.oper).h,hd=isTab()?tabHead():`<div class="ph"><div>${kh[0]}</div><div>${kh[1]}</div><div>${kh[2]}</div></div>`;
  const page=(n,side)=>{
   if(n===0)return `<div class="page ${side}">${titlePage()}</div>`;
   if(n>nPages||n<0)return `<div class="page ${side}"></div>`;
@@ -581,16 +591,19 @@ PGX=page;
  }else{$("book").innerHTML=page(pg,"S");info=pg===0?"Титульный лист":`Стр. ${pg} из ${nPages}`}
  $("pinfo").textContent=info;
  const l=latest(),ap=approved(),cw=canWrite();
- $("composer").hidden=!(l&&cw&&!l.closed);$("rspw").hidden=!!J.offshift;
+ $("composer").hidden=!(l&&cw&&(flat()||!l.closed));$("rspw").hidden=flat();
  const m0=prof[uid]||{},canAcc=!!(l&&ap&&sameDept()&&okEdit()&&(isOwner||(m0.team&&m0.team!==l.team))&&l.closed&&!l.accBy);
  $("vo").hidden=!(ap&&!cw&&!canAcc);
- $("vo").textContent=J.offshift?"Писать в этот журнал могут только владелец и должности, указанные в настройках журнала.":!m0.team?"Владелец ещё не назначил вам смену (бригаду): писать нельзя.":(!m0.deptId||m0.deptId!==J.deptId)?"Вы можете писать только в журналах своего цеха.":!okEdit()?"Ваша должность не имеет права редактировать этот журнал.":(l&&l.closed&&l.team===m0.team)?"Смена сдана: вы можете только просматривать журнал, пока до вашей бригады не дойдёт смена.":`Режим просмотра: писать могут только пользователи текущей смены (${(l&&l.team)||"—"}).`;
+ $("vo").textContent=J.offshift?"Писать в этот журнал могут только владелец и должности, указанные в настройках журнала.":isTab()?`Писать могут только сотрудники текущей смены (${(schedInfo()||{}).team||"—"}) с разрешённой должностью.`:!m0.team?"Владелец ещё не назначил вам смену (бригаду): писать нельзя.":(!m0.deptId||m0.deptId!==J.deptId)?"Вы можете писать только в журналах своего цеха.":!okEdit()?"Ваша должность не имеет права редактировать этот журнал.":(l&&l.closed&&l.team===m0.team)?"Смена сдана: вы можете только просматривать журнал, пока до вашей бригады не дойдёт смена.":`Режим просмотра: писать могут только пользователи текущей смены (${(l&&l.team)||"—"}).`;
  $("accp").hidden=!canAcc;
  $("cur").innerHTML=banner(l);
- {const kk=KINDS[J.kind]?J.kind:"oper",kkey=curJ+"|"+kk;if($("kf").dataset.k!==kkey){$("kf").dataset.k=kkey;const f=KINDS[kk].f||[];
-  $("kf").innerHTML=f.length?f.map((x,i)=>`<label class="kfl"><span>${esc(x)}</span><input class="kfi" data-i="${i}"></label>`).join("")+`<div class="hint"><span>Дополнительно (необязательно):</span></div>`:""}}
+ {const kk=KINDS[J.kind]?J.kind:"oper",kkey=curJ+"|"+kk,KK=KINDS[kk],tb=!!KK.cols;
+  if($("kf").dataset.k!==kkey){$("kf").dataset.k=kkey;
+   $("kf").innerHTML=tb?KK.cols.map((x,i)=>{const f=x[2]||"";return["no","who","sig"].includes(f)?"":`<label class="kfl"><span>${esc(x[0])}</span>${f==="area"?`<textarea class="kfi" data-i="${i}" rows="2"></textarea>`:`<input class="kfi" data-i="${i}" data-a="${f}">`}</label>`}).join("")+(KK.cols.some(x=>["who","sig"].includes(x[2]))?`<div class="hint"><span>Ф.И.О. и подпись записавшего проставляются автоматически.</span></div>`:""):"";
+   fillDef()}
+  $("tx").hidden=tb;$("fmtrow").hidden=tb;$("vzrow").hidden=tb;$("tmw").hidden=tb;if(tb)$("vzbox").hidden=true}
  if(l){const nms=l.crew.map(c=>c.name),key=nms.join("|");if($("rsp").dataset.k!==key){$("rsp").innerHTML=nms.map(n=>`<option>${esc(n)}</option>`).join("");$("rsp").dataset.k=key}}
- if(l){$("cinfo").textContent=J.offshift?"Журнал вне смены":`Текущая смена: №${l.num} от ${fmt(l)}`;
+ if(l){$("cinfo").textContent=J.offshift?"Журнал вне смены":isTab()?"Запись по текущей смене":`Текущая смена: №${l.num} от ${fmt(l)}`;
   const mine=uid===l.handBy;$("acc").hidden=mine;
   $("accm").textContent=mine?"Смена завершена. Ожидайте, пока следующая смена перечитает записи и примет её.":"Предыдущая смена завершена. Перечитайте её записи и нажмите «Подтвердить» — ваши Ф.И.О. и подпись проставятся автоматически.";}
 }
@@ -622,10 +635,13 @@ $("vzb").onclick=()=>{$("vzbox").hidden=false;$("vzb").hidden=true;$("vz").focus
 $("vzc").onclick=()=>{$("vz").value="";$("vzbox").hidden=true;$("vzb").hidden=false};
 const eid=()=>"e"+Date.now()+Math.random().toString(36).slice(2,6);
 $("add").onclick=()=>safe(async()=>{
- const kf=(KINDS[J.kind]||KINDS.oper).f||[],lines=[...$("kf").querySelectorAll(".kfi")].map((i,k)=>i.value.trim()?`${kf[k]}: ${i.value.trim()}`:"").filter(Boolean);
- const text=[...lines,$("tx").value.replace(/\s+$/,"")].filter(x=>x&&x.trim()).join("\n"),s=latest();if(!text.trim()||!s||full())return;
- await db.doc("entries/"+eid()).set({j:curJ,shift:s.id,uid,type:"note",time:getT(),text,vz:$("vz").value.trim(),ink,ts:Date.now(),sgV:rndSig(uid),...(pickAt!=null?{at:pickAt}:{})});
- pickAt=null;$("tx").value="";$("kf").querySelectorAll(".kfi").forEach(i=>i.value="");$("vzc").click();setNow();goLast();});
+ const KK=KINDS[J.kind]||KINDS.oper,s=latest();let text;
+ if(KK.cols){const vals=KK.cols.map((c,i)=>{const el=$("kf").querySelector(`.kfi[data-i="${i}"]`);if(!el)return"";let v=el.value.trim();if(el.dataset.a==="date"&&v===el.dataset.d)v=sdate(Date.now());if(el.dataset.a==="time"&&v===el.dataset.d)v=nowS().slice(0,5);return v});
+  if(!vals.some((v,i)=>v&&!["date","time"].includes(KK.cols[i][2]||"")))return toast("Заполните хотя бы одно поле");text="§"+JSON.stringify(vals)}
+ else text=$("tx").value.replace(/\s+$/,"");
+ if(!text.trim()||!s||full())return;
+ await db.doc("entries/"+eid()).set({j:curJ,shift:s.id,uid,type:"note",time:KK.cols?nowS():getT(),text,vz:KK.cols?"":$("vz").value.trim(),ink,ts:Date.now(),sgV:rndSig(uid),...(pickAt!=null?{at:pickAt}:{})});
+ pickAt=null;$("tx").value="";$("kf").querySelectorAll(".kfi").forEach(i=>i.value="");fillDef();$("vzc").click();setNow();goLast();});
 $("acc").onclick=()=>safe(async()=>{const l=latest();if(!l||!l.closed||l.accBy)return;
  await db.doc("shifts/"+l.id).update({accBy:uid,accSgV:rndSig(uid),accTime:nowS(),accInk:ink});goLast();});
 let cf;$("close").onclick=()=>safe(async()=>{const l=latest();if(!l||l.closed)return;
@@ -634,9 +650,13 @@ let cf;$("close").onclick=()=>safe(async()=>{const l=latest();if(!l||l.closed)re
  await db.doc("shifts/"+l.id).update({closed:true,handBy:uid,handSgV:rndSig(uid),handName:$("rsp").value||"",handInk:ink});goLast();});
 // owner: edit entry
 let edId=null,df;
+let edTv=null;
 function openEd(id){const x=entries.find(q=>q.id===id);if(!x||!canEdit(x.uid))return;edId=id;
  const [h,m,t]=(x.time||"00:00:00").split(":");$("eh").value=h;$("em").value=m;$("es").value=t;
- $("etx").value=x.text||"";$("evz").value=x.vz||"";$("etxrow").hidden=x.type==="sign";
+ $("etx").value=x.text||"";$("evz").value=x.vz||"";const tv=isTab()?tabVals(x):null;edTv=tv;
+ $("etab").innerHTML=tv?KINDS[J.kind].cols.map((c,i)=>["no","who","sig"].includes(c[2]||"")?"":`<label class="kfl"><span>${esc(c[0])}</span>${c[2]==="area"?`<textarea class="eti" data-i="${i}" rows="2"></textarea>`:`<input class="eti" data-i="${i}">`}</label>`).join(""):"";
+ if(tv)$("etab").querySelectorAll(".eti").forEach(el=>el.value=tv[+el.dataset.i]||"");
+ $("etxrow").hidden=x.type==="sign"||!!tv;$("evz").hidden=!!tv;
  const pl=placed[id]||{p:1,r:1};$("epp").value=pl.p;$("epr").value=pl.r;
  $("edel").textContent="Удалить запись";$("ed").showModal()}
 $("book").onclick=e=>{
@@ -653,7 +673,7 @@ $("book").onclick=e=>{
 $("pickc").onclick=()=>{pickAt=null;renderBook()};
 $("ecl").onclick=()=>$("ed").close();
 const saveEd=()=>{const p=Math.max(1,Math.min(100,+$("epp").value||1)),r=Math.max(1,Math.min(36,+$("epr").value||1));
- return db.doc("entries/"+edId).update({time:`${$("eh").value}:${$("em").value}:${$("es").value}`,text:$("etx").value.replace(/\s+$/,""),vz:$("evz").value.trim(),at:(p-1)*36+r-1})};
+ return db.doc("entries/"+edId).update({time:`${$("eh").value}:${$("em").value}:${$("es").value}`,text:edTv?"§"+JSON.stringify(KINDS[J.kind].cols.map((c,i)=>{const el=$("etab").querySelector(`.eti[data-i="${i}"]`);return el?el.value.trim():""})):$("etx").value.replace(/\s+$/,""),vz:$("evz").value.trim(),at:(p-1)*36+r-1})};
 $("esv").onclick=()=>safe(async()=>{await saveEd();$("ed").close()});
 $("esg").onclick=()=>safe(async()=>{await saveEd();$("ed").close();openSig(edId)});
 // signature editor
@@ -668,7 +688,7 @@ function openSig(id,w){let g,nos;
   const lb=sh[w+"Label"]||(w==="hand"?"Смену сдал:":"Смену принял:");
   sdHtml=u=>row(stOf(sdBy,w==="hand"?sh.handInk:sh.accInk),"",`${esc(lb)} ${esc(sh[w+"Name"]||prof[sdBy]?.name)}`+sgOf(u,{...sdv}),"","ctr big")}
  else{const x=entries.find(q=>q.id===id);if(!x)return;sdBy=x.sgBy||x.uid;g=x;nos=!!x.nosg;
-  sdHtml=u=>row(stOf(x.uid,x.ink),esc(x.time),(x.type==="sign"?"":rich(x.text))+sgOf(u,{...sdv}),rich(x.vz||""))}
+  sdHtml=u=>(isTab()&&tabVals(x))?tabRow(x,u,{...sdv},0):row(stOf(x.uid,x.ink),esc(x.time),(x.type==="sign"?"":rich(txOf(x)))+sgOf(u,{...sdv}),rich(x.vz||""))}
  sdT={id,w};sdv={sgS:g.sgS||60,sgX:g.sgX||0,sgY:g.sgY||0,sgV:g.sgV};
  $("sdur").hidden=!isOwner;if(isOwner){$("sdu").innerHTML=Object.keys(prof).map(i=>`<option value="${i}">${esc(prof[i].name)}</option>`).join("");$("sdu").value=sdBy}
  $("sds").value=sdv.sgS;$("sdn").checked=nos;$("sd").showModal();drawPv()}
@@ -833,20 +853,34 @@ $("jcs").innerHTML=COLORS.map(c=>`<span class="ink" data-c="${c}" style="backgro
 $("jcs").onclick=e=>{if(e.target.dataset.c)$("jcol").value=e.target.dataset.c};
 const sdate=ts=>{const d=new Date(ts||Date.now()),y=siteYear();if(y)d.setFullYear(y);return`${pad(d.getDate())}.${pad(d.getMonth()+1)}.${String(d.getFullYear()).slice(-2)}`};
 const KINDS={
- oper:{n:"Оперативный журнал",t:"ОПЕРАТИВНЫЙ ЖУРНАЛ",h:["Дата и время записи", "Содержание записей в течение смены, о сдаче и приёмке смены", "Визы, замечания и распоряжения"],f:[]},
- switch:{n:"Журнал оперативных переключений",t:"ЖУРНАЛ ОПЕРАТИВНЫХ ПЕРЕКЛЮЧЕНИЙ",h:["Дата и время", "Объект, операция, № распоряжения (бланка переключений)", "Визы, замечания и распоряжения"],f:["Объект / присоединение", "Операция (включено, отключено, …)", "№ распоряжения / бланка переключений", "Распоряжение дал / принял"]},
- defect:{n:"Журнал дефектов и неисправностей оборудования",t:"ЖУРНАЛ ДЕФЕКТОВ И НЕИСПРАВНОСТЕЙ ОБОРУДОВАНИЯ",h:["Дата и время обнаружения", "Оборудование, описание дефекта, принятые меры", "Визы, сроки устранения"],f:["Оборудование / позиция", "Описание дефекта", "Принятые меры, срок устранения"]},
- permit:{n:"Журнал нарядов-допусков и распоряжений",t:"ЖУРНАЛ НАРЯДОВ-ДОПУСКОВ И РАСПОРЯЖЕНИЙ",h:["Дата и время", "Наряд (распоряжение): №, работы, ответственные, срок", "Визы, замечания"],f:["№ наряда (распоряжения)", "Место и содержание работ", "Ответственный руководитель / допускающий", "Срок действия"]},
- dosi:{n:"Журнал дозиметрического контроля",t:"ЖУРНАЛ ДОЗИМЕТРИЧЕСКОГО КОНТРОЛЯ",h:["Дата и время измерения", "Место, результаты измерений, прибор", "Визы, замечания"],f:["Место измерения", "Мощность дозы", "Загрязнённость поверхностей", "Прибор (тип, №)"]},
- instr:{n:"Журнал инструктажей по охране труда",t:"ЖУРНАЛ ИНСТРУКТАЖЕЙ ПО ОХРАНЕ ТРУДА",h:["Дата", "Вид инструктажа, кто проинструктирован, тема", "Подпись инструктируемого, визы"],f:["Вид инструктажа", "Ф.И.О., должность проинструктированного", "Тема, номер инструкции"]},
- drill:{n:"Журнал противоаварийных и противопожарных тренировок",t:"ЖУРНАЛ ПРОТИВОАВАРИЙНЫХ И ПРОТИВОПОЖАРНЫХ ТРЕНИРОВОК",h:["Дата и время", "Вид, тема, участники, результаты тренировки", "Визы, замечания"],f:["Вид тренировки", "Тема, сценарий", "Участники", "Результат, замечания"]},
- repair:{n:"Журнал учёта ремонтных работ",t:"ЖУРНАЛ УЧЁТА РЕМОНТНЫХ РАБОТ",h:["Дата и время", "Объект, вид работ, исполнители, результат", "Визы, приёмка работ"],f:["Объект, оборудование", "Вид и содержание работ", "Исполнители", "Результат, приёмка"]},
- ppe:{n:"Журнал учёта средств защиты и ключей",t:"ЖУРНАЛ УЧЁТА СРЕДСТВ ЗАЩИТЫ И КЛЮЧЕЙ",h:["Дата и время", "Наименование, кому выдано / от кого принято, состояние", "Подпись получившего, визы"],f:["Наименование (СИЗ, ключ №)", "Кому выдано / от кого принято", "Выдано или возвращено", "Состояние, дата проверки"]},
- injury:{n:"Журнал производственных травм и несчастных случаев",t:"ЖУРНАЛ ПРОИЗВОДСТВЕННЫХ ТРАВМ И НЕСЧАСТНЫХ СЛУЧАЕВ",h:["Дата и время", "Пострадавший, обстоятельства, помощь, меры", "Визы, расследование"],f:["Пострадавший (Ф.И.О., должность)", "Дата, место, обстоятельства", "Характер травмы, оказанная помощь", "Принятые меры, расследование"]},
- know:{n:"Журнал проверки знаний",t:"ЖУРНАЛ ПРОВЕРКИ ЗНАНИЙ",h:["Дата", "Ф.И.О., вид проверки, результат", "Подпись, визы комиссии"],f:["Ф.И.О., должность", "Вид проверки, тема", "Результат (оценка)", "Комиссия, дата следующей проверки"]},
- uchet:{n:"Журнал учёта",t:"ЖУРНАЛ УЧЁТА",h:["Дата и время записи", "Наименование, количество, основание записи", "Подпись, примечания"],f:["Наименование", "Количество", "Основание"]},
- viol:{n:"Журнал правонарушений",t:"ЖУРНАЛ ПРАВОНАРУШЕНИЙ",h:["Дата и время нарушения", "Содержание нарушения (кто, что, где), принятые меры", "Визы, замечания и распоряжения"],f:["Нарушитель (Ф.И.О., должность)", "Содержание нарушения", "Принятые меры"]},
- meas:{n:"Журнал измерений",t:"ЖУРНАЛ ИЗМЕРЕНИЙ",h:["Дата и время измерения", "Параметр, место измерения, результат (значение, ед. изм.)", "Визы, замечания"],f:["Параметр", "Место измерения", "Результат (значение, ед. изм.)"]}};
+ oper:{n:"Оперативный журнал",t:"ОПЕРАТИВНЫЙ ЖУРНАЛ",h:["Дата и время записи", "Содержание записей в течение смены, о сдаче и приёмке смены", "Визы, замечания и распоряжения"]},
+ switch:{n:"Журнал оперативных переключений",t:"ЖУРНАЛ ОПЕРАТИВНЫХ ПЕРЕКЛЮЧЕНИЙ",h:[],cols:[["№ п/п", 0.55, "no"], ["Дата", 1, "date"], ["Время", 0.8, "time"], ["Объект, присоединение", 1.5, "area"], ["Содержание операций (отключено, включено, аппараты)", 2.4, "area"], ["Распоряжение дал (должность, Ф.И.О.)", 1.5, "area"], ["№ бланка, программы переключений", 1.1, ""], ["Выполнил (Ф.И.О.)", 1.3, "who"], ["Подпись", 1, "sig"]]},
+ defect:{n:"Журнал дефектов и неисправностей оборудования",t:"ЖУРНАЛ ДЕФЕКТОВ И НЕИСПРАВНОСТЕЙ ОБОРУДОВАНИЯ",h:[],cols:[["№ п/п", 0.55, "no"], ["Дата", 1, "date"], ["Время", 0.8, "time"], ["Оборудование (наименование, позиция)", 1.7, "area"], ["Характер дефекта, неисправности", 2.2, "area"], ["Обнаружил (Ф.И.О.)", 1.3, "who"], ["Подпись", 1, "sig"], ["Ознакомлен ответственный (Ф.И.О., подпись, дата)", 1.6, "area"], ["Срок устранения", 1, ""], ["Отметка об устранении (дата, подпись)", 1.5, "area"]]},
+ permit:{n:"Журнал нарядов-допусков и распоряжений",t:"ЖУРНАЛ НАРЯДОВ-ДОПУСКОВ И РАСПОРЯЖЕНИЙ",h:[],cols:[["№ распоряж.", 0.7, ""], ["№ наряда", 0.7, ""], ["Место и наименование работы", 1.7, "area"], ["Производитель работ, наблюдающий (Ф.И.О., гр. по ЭБ)", 1.4, "area"], ["Члены бригады (Ф.И.О., гр. по ЭБ)", 1.4, "area"], ["Работник, отдавший распоряжение (Ф.И.О., гр. по ЭБ)", 1.3, "area"], ["Технические мероприятия по обеспечению безопасности работ", 1.7, "area"], ["Краткое содержание целевого инструктажа, подписи проведшего и получившего", 1.6, "area"], ["К работе приступили (дата, время)", 1, ""], ["Работа закончена (дата, время)", 1, ""]]},
+ dosi:{n:"Журнал дозиметрического контроля",t:"ЖУРНАЛ ДОЗИМЕТРИЧЕСКОГО КОНТРОЛЯ",h:[],cols:[["№ п/п", 0.55, "no"], ["Дата", 1, "date"], ["Время", 0.8, "time"], ["Помещение, точка измерения", 2, "area"], ["Мощность дозы γ, мР/ч", 1.1, ""], ["Загрязнение β, част./см²·мин", 1.2, ""], ["Прибор (тип, №)", 1.1, ""], ["Примечание, принятые меры", 1.8, "area"], ["Дозиметрист (Ф.И.О.)", 1.3, "who"], ["Подпись", 1, "sig"]]},
+ instr:{n:"Журнал инструктажей по охране труда",t:"ЖУРНАЛ ИНСТРУКТАЖЕЙ ПО ОХРАНЕ ТРУДА",h:[],cols:[["№ п/п", 0.55, "no"], ["Дата", 1, "date"], ["Ф.И.О. инструктируемого", 1.7, ""], ["Год рождения", 0.8, ""], ["Профессия, должность", 1.3, ""], ["Вид инструктажа", 1.1, ""], ["Тема, № инструкции (причина — для внепланового)", 1.6, "area"], ["Инструктировал (Ф.И.О.)", 1.4, "who"], ["Подпись инструктирующего", 1.1, "sig"], ["Подпись инструктируемого", 1.1, ""], ["Допуск к работе, стажировка", 1.2, ""]]},
+ drill:{n:"Журнал противоаварийных и противопожарных тренировок",t:"ЖУРНАЛ ПРОТИВОАВАРИЙНЫХ И ПРОТИВОПОЖАРНЫХ ТРЕНИРОВОК",h:[],cols:[["№ п/п", 0.55, "no"], ["Дата", 1, "date"], ["Вид (противоаварийная, противопожарная), тема", 2, "area"], ["Руководитель тренировки", 1.3, "who"], ["Подпись руководителя", 1, "sig"], ["Участники (Ф.И.О., должность)", 2, "area"], ["Оценка", 0.8, ""], ["Замечания, мероприятия по результатам", 2, "area"]]},
+ repair:{n:"Журнал учёта ремонтных работ",t:"ЖУРНАЛ УЧЁТА РЕМОНТНЫХ РАБОТ",h:[],cols:[["№ п/п", 0.55, "no"], ["Дата", 1, "date"], ["Объект, оборудование", 1.6, "area"], ["Вид ремонта (ТО, ТР, КР)", 0.9, ""], ["Содержание выполненных работ", 2.2, "area"], ["Исполнители", 1.4, "area"], ["Начало (дата, время)", 1, ""], ["Окончание (дата, время)", 1, ""], ["Принял из ремонта (Ф.И.О.)", 1.3, "who"], ["Подпись", 1, "sig"]]},
+ ppe:{n:"Журнал учёта средств защиты и ключей",t:"ЖУРНАЛ УЧЁТА СРЕДСТВ ЗАЩИТЫ И КЛЮЧЕЙ",h:[],cols:[["№ п/п", 0.55, "no"], ["Дата", 1, "date"], ["Время", 0.8, "time"], ["Наименование (СИЗ, ключ №, помещение)", 1.9, "area"], ["Кому выдано, от кого принято", 1.6, "area"], ["Выдано / возвращено", 1, ""], ["Дата испытания, срок следующего", 1.3, ""], ["Состояние", 1.2, ""], ["Выдал, принял (Ф.И.О.)", 1.3, "who"], ["Подпись", 1, "sig"]]},
+ injury:{n:"Журнал производственных травм и несчастных случаев",t:"ЖУРНАЛ ПРОИЗВОДСТВЕННЫХ ТРАВМ И НЕСЧАСТНЫХ СЛУЧАЕВ",h:[],cols:[["№ п/п", 0.55, "no"], ["Дата", 1, "date"], ["Время", 0.8, "time"], ["Пострадавший (Ф.И.О., возраст, профессия)", 1.7, "area"], ["Цех, участок", 1, ""], ["Обстоятельства и причины", 2.3, "area"], ["Последствия, оказанная помощь", 1.5, "area"], ["№ и дата акта Н-1", 1, ""], ["Принятые меры", 1.5, "area"], ["Записал (Ф.И.О.)", 1.2, "who"], ["Подпись", 1, "sig"]]},
+ know:{n:"Журнал проверки знаний",t:"ЖУРНАЛ ПРОВЕРКИ ЗНАНИЙ",h:[],cols:[["№ п/п", 0.55, "no"], ["Дата", 1, "date"], ["Ф.И.О. проверяемого", 1.6, ""], ["Должность", 1.2, ""], ["Вид проверки (первичная, очередная, внеочередная)", 1.3, ""], ["Что проверялось (инструкции, правила)", 1.8, "area"], ["Оценка", 0.8, ""], ["Группа по ЭБ", 0.8, ""], ["Проверил (Ф.И.О.)", 1.3, "who"], ["Подпись", 1, "sig"]]},
+ uchet:{n:"Журнал учёта",t:"ЖУРНАЛ УЧЁТА",h:[],cols:[["№ п/п", 0.55, "no"], ["Дата", 1, "date"], ["Время", 0.8, "time"], ["Наименование", 2.2, "area"], ["Количество", 1, ""], ["Основание", 1.6, "area"], ["Примечание", 1.6, "area"], ["Записал (Ф.И.О.)", 1.3, "who"], ["Подпись", 1, "sig"]]},
+ viol:{n:"Журнал правонарушений",t:"ЖУРНАЛ ПРАВОНАРУШЕНИЙ",h:[],cols:[["№ п/п", 0.55, "no"], ["Дата", 1, "date"], ["Время", 0.8, "time"], ["Нарушитель (Ф.И.О., должность)", 1.6, "area"], ["Место", 1.2, ""], ["Содержание нарушения", 2.3, "area"], ["Принятые меры", 1.8, "area"], ["Выявил (Ф.И.О.)", 1.3, "who"], ["Подпись", 1, "sig"]]},
+ meas:{n:"Журнал измерений",t:"ЖУРНАЛ ИЗМЕРЕНИЙ",h:[],cols:[["№ п/п", 0.55, "no"], ["Дата", 1, "date"], ["Время", 0.8, "time"], ["Параметр", 1.6, "area"], ["Место измерения", 1.5, "area"], ["Результат (значение, ед. изм.)", 1.3, ""], ["Норма, допуск", 1, ""], ["Прибор (тип, №)", 1.1, ""], ["Измерил (Ф.И.О.)", 1.3, "who"], ["Подпись", 1, "sig"]]}};
+const isTab=()=>!!(J&&KINDS[J.kind]&&KINDS[J.kind].cols),flat=()=>!!(J&&(J.offshift||isTab()));
+const tabVals=e=>{try{if(e&&typeof e.text==="string"&&e.text[0]==="§"){const a=JSON.parse(e.text.slice(1));if(Array.isArray(a))return a}}catch(_){}return null};
+const txOf=e=>{const v=tabVals(e);return v?v.filter(Boolean).join("; "):(e.text||"")};
+const tabTpl=c=>c.map(x=>`minmax(0,${x[1]}fr)`).join(" ");
+const tabHead=()=>{const c=KINDS[J.kind].cols;return`<div class="ph tabh" style="grid-template-columns:${tabTpl(c)}">${c.map(x=>`<div>${x[0]}</div>`).join("")}</div>`};
+function tabRow(e,u,sg,no){
+ const c=KINDS[J.kind].cols,v=tabVals(e)||[],tall=c.some(x=>x[2]==="sig");
+ const cells=c.map((x,i)=>{const f=x[2]||"";
+  if(f==="no")return`<div class="tc">${no||""}</div>`;
+  if(f==="who")return`<div class="tc">${esc((prof[e.sgBy||e.uid]||prof[e.uid]||{}).name||"")}</div>`;
+  if(f==="sig")return`<div class="tc">${sgOf(u,{...sg,sgS:(sg&&sg.sgS)||36})}</div>`;
+  return`<div class="tc">${rich(v[i]||"")}</div>`}).join("");
+ return`<div class="row c tab${tall?" tall":""} ${canEdit(e.uid)?"mine":""}" data-e="${e.id}" style="${stOf(e.uid,e.ink)};grid-template-columns:${tabTpl(c)}">${cells}</div>`}
+const fillDef=()=>{$("kf").querySelectorAll('.kfi[data-a="date"]').forEach(i=>{i.value=sdate(Date.now());i.dataset.d=i.value});$("kf").querySelectorAll('.kfi[data-a="time"]').forEach(i=>{i.value=nowS().slice(0,5);i.dataset.d=i.value})};
 const jKind=()=>{const k=$("jkind").value||"oper",old=jEd&&(jrs.find(x=>x.id===jEd)||{}).kind;return k!=="oper"||old?{kind:k}:{}};
 function openJ(id){if(!isOwner)return;jEd=id;const j=id?jrs.find(x=>x.id===id):null,ds=depts.length?depts:DEPT;
  $("jdt").textContent=j?"Настройки журнала":"Новый журнал";
@@ -868,9 +902,11 @@ const posBox=(id,sel)=>{const box=$(id),ps=P();
 const pickPos=id=>[...$(id).querySelectorAll("input:checked")].map(i=>i.value);
 const jData=()=>({readPos:pickPos("jrp"),editPos:pickPos("jep"),name:$("jn").value.trim()||"Журнал",dept:$("jdp").value,pages:Math.max(1,Math.min(500,+$("jpg").value||100)),inv:$("tinv").value.trim(),unit:$("tunit").value.trim(),start:$("tst").value.trim(),end:$("ten").value.trim(),color:$("jcol").value,signBy:$("jsb").value,...jKind(),...($("joff").checked?{offshift:true}:{})});
 $("jkind").onchange=()=>{const n=$("jn").value.trim();if(!n||Object.values(KINDS).some(x=>x.t===n))$("jn").value=KINDS[$("jkind").value].t};
-$("jsv").onclick=()=>safe(async()=>{if(jEd)await db.doc("journals/"+jEd).update(jData());
- else{const jid=jrs.length?"j"+Date.now():"main",dd=jData();await db.doc("journals/"+jid).set({...dd,createdAt:Date.now(),by:uid});
-  if(dd.offshift){const n=siteNow();await db.doc("shifts/s"+Date.now()).set({d:pad(n.getDate()),m:pad(n.getMonth()+1),y:String(n.getFullYear()).slice(-2),num:"0",fh:0,fm:0,uh:0,um:0,crew:[],team:"",j:jid,ink:0,by:uid,createdAt:Date.now()})}}
+const isFlatD=d=>!!(d.offshift||(KINDS[d.kind]&&KINDS[d.kind].cols));
+const mkVirt=async jid=>{const n=siteNow();await db.doc("shifts/s"+Date.now()).set({d:pad(n.getDate()),m:pad(n.getMonth()+1),y:String(n.getFullYear()).slice(-2),num:"0",fh:0,fm:0,uh:0,um:0,crew:[],team:"",j:jid,ink:0,by:uid,createdAt:Date.now()})};
+$("jsv").onclick=()=>safe(async()=>{const dd=jData();
+ if(jEd){await db.doc("journals/"+jEd).update(dd);if(isFlatD(dd)&&!allS.some(x=>(x.j||"main")===jEd))await mkVirt(jEd)}
+ else{const jid=jrs.length?"j"+Date.now():"main";await db.doc("journals/"+jid).set({...dd,createdAt:Date.now(),by:uid});if(isFlatD(dd))await mkVirt(jid)}
  $("jd").close()});
 let jdf;$("jdel").onclick=()=>safe(async()=>{
  if(!jdf){$("jdel").textContent="Точно удалить журнал?";jdf=setTimeout(()=>{jdf=0;$("jdel").textContent="Удалить журнал"},4000);return}
@@ -908,7 +944,7 @@ function renderLib(){
  const ds=depts.length?depts:DEPT;
  $("depts").innerHTML=["*",...ds].map(d=>`<button class="chip ${d===dept?"on":"ghost"}" data-d="${esc(d)}">${d==="*"?"Все":esc(d)}</button>`).join("");
  const l=jrs.filter(j=>dept==="*"||j.dept===dept).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
- $("shelf").innerHTML=l.length?l.map(j=>`<div class="jc" data-j="${j.id}" style="${cbg(j.color)}">${isOwner?'<button class="gear">⚙</button>':""}<b>${esc(j.name||"Журнал")}</b><div class="lb">Инв. № ${esc(j.inv||"—")}<br>Страниц: ${+j.pages||100}<br>${j.offshift?"<span>Журнал вне смены</span>":`<span>Фактическая смена:</span> <b>${esc(factTeam(j.id)||"—")}</b>`}</div></div>`).join(""):`<p class="hint">В этом подразделении пока нет журналов.</p>`;
+ $("shelf").innerHTML=l.length?l.map(j=>`<div class="jc" data-j="${j.id}" style="${cbg(j.color)}">${isOwner?'<button class="gear">⚙</button>':""}<b>${esc(j.name||"Журнал")}</b><div class="lb">Инв. № ${esc(j.inv||"—")}<br>Страниц: ${+j.pages||100}<br>${j.offshift?"<span>Журнал вне смены</span>":(KINDS[j.kind]&&KINDS[j.kind].cols)?"<span>Журнал без сдачи смены</span>":`<span>Фактическая смена:</span> <b>${esc(factTeam(j.id)||"—")}</b>`}</div></div>`).join(""):`<p class="hint">В этом подразделении пока нет журналов.</p>`;
 }
 $("depts").onclick=e=>{const b=e.target.closest("[data-d]");if(b){dept=b.dataset.d;renderLib()}};
 $("shelf").onclick=e=>{const c=e.target.closest(".jc");if(!c)return;if(e.target.closest(".gear"))return openJ(c.dataset.j);curJ=c.dataset.j;closed=true;pg=1;pickAt=null;all()};
@@ -1167,6 +1203,8 @@ Object.assign(TRD.uk,{"Журнал оперативных переключен�
 Object.assign(TRD.en,{"Журнал оперативных переключений": "Operational switching log", "Журнал дефектов и неисправностей оборудования": "Equipment defects and faults log", "Журнал нарядов-допусков и распоряжений": "Work permits and orders log", "Журнал дозиметрического контроля": "Dosimetry control log", "Журнал инструктажей по охране труда": "Safety briefing log", "Журнал противоаварийных и противопожарных тренировок": "Emergency and fire drills log", "Журнал учёта ремонтных работ": "Repair work log", "Журнал учёта средств защиты и ключей": "Protective equipment and keys log", "Журнал производственных травм и несчастных случаев": "Workplace injuries and accidents log", "Журнал проверки знаний": "Knowledge testing log", "Дополнительно (необязательно):": "Additional (optional):"});
 Object.assign(TRD.uk,{"Аккаунты": "Акаунти", "Пользователи": "Користувачі", "Массовое создание аккаунтов": "Масове створення акаунтів", "Один аккаунт": "Один акаунт", "Каждая строка — один человек:": "Кожен рядок — одна людина:", "Цех, смена и должность не обязательны.": "Цех, зміна й посада не обов'язкові.", "Разделитель «;» или Tab (можно вставлять из Excel). Логины и пароли создаются автоматически.": "Роздільник «;» або Tab (можна вставляти з Excel). Логіни й паролі створюються автоматично.", "Подготовить список": "Підготувати список", "Создать аккаунты": "Створити акаунти", "Скопировать список": "Скопіювати список", "Скачать CSV": "Завантажити CSV", "Сохраните список: пароли потом не показываются.": "Збережіть список: паролі потім не показуються.", "Найдено:": "Знайдено:", "Показать ещё": "Показати ще", "ожидают подтверждения": "очікують підтвердження", "— все цеха —": "— усі цехи —", "— все смены —": "— усі зміни —", "— все должности —": "— усі посади —", "Поиск по имени или логину…": "Пошук за іменем або логіном…", "Поиск должности…": "Пошук посади…", "Никого": "Нікого", "Никто не выбран": "Ніхто не вибраний", "Журнал вне смены (для неоперативного персонала)": "Журнал поза зміною (для неоперативного персоналу)", "Журнал вне смены": "Журнал поза зміною", "только владелец": "лише власник", "Писать в этот журнал могут только владелец и должности, указанные в настройках журнала.": "Писати в цей журнал можуть лише власник і посади, зазначені в налаштуваннях журналу.", "нет такого цеха": "немає такого цеху", "нет такой смены": "немає такої зміни", "нет такой должности": "немає такої посади", "Никого не найдено.": "Нікого не знайдено."});
 Object.assign(TRD.en,{"Аккаунты": "Accounts", "Пользователи": "Users", "Массовое создание аккаунтов": "Bulk account creation", "Один аккаунт": "Single account", "Каждая строка — один человек:": "One person per line:", "Цех, смена и должность не обязательны.": "Shop, shift and position are optional.", "Разделитель «;» или Tab (можно вставлять из Excel). Логины и пароли создаются автоматически.": "Separator “;” or Tab (you can paste from Excel). Logins and passwords are generated automatically.", "Подготовить список": "Prepare list", "Создать аккаунты": "Create accounts", "Скопировать список": "Copy list", "Скачать CSV": "Download CSV", "Сохраните список: пароли потом не показываются.": "Save the list: passwords are not shown later.", "Найдено:": "Found:", "Показать ещё": "Show more", "ожидают подтверждения": "awaiting approval", "— все цеха —": "— all shops —", "— все смены —": "— all shifts —", "— все должности —": "— all positions —", "Поиск по имени или логину…": "Search by name or login…", "Поиск должности…": "Search position…", "Никого": "None", "Никто не выбран": "Nobody selected", "Журнал вне смены (для неоперативного персонала)": "Off-shift log (for non-operational staff)", "Журнал вне смены": "Off-shift log", "только владелец": "owner only", "Писать в этот журнал могут только владелец и должности, указанные в настройках журнала.": "Only the owner and the positions set in the log settings can write in this log.", "нет такого цеха": "no such shop", "нет такой смены": "no such shift", "нет такой должности": "no such position", "Никого не найдено.": "Nobody found."});
+Object.assign(TRD.uk,{"Ф.И.О. и подпись записавшего проставляются автоматически.": "ПІБ і підпис того, хто записав, проставляються автоматично.", "Заполните хотя бы одно поле": "Заповніть хоча б одне поле", "Журнал без сдачи и приёма смены": "Журнал без здачі й приймання зміни", "Смена по графику:": "Зміна за графіком:", "Журнал без сдачи смены": "Журнал без здачі зміни"});
+Object.assign(TRD.en,{"Ф.И.О. и подпись записавшего проставляются автоматически.": "The author’s name and signature are added automatically.", "Заполните хотя бы одно поле": "Fill in at least one field", "Журнал без сдачи и приёма смены": "Log without shift handover", "Смена по графику:": "Scheduled shift:", "Журнал без сдачи смены": "Log without handover"});
 const TRP=[
 [/^Журнал заполнен \((\d+) стр\.\)$/,{uk:"Журнал заповнено ($1 стор.)",en:"Journal is full ($1 pages)"}],
 [/^Журнал заполнен: записи вышли за (\d+) страниц\.$/,{uk:"Журнал заповнено: записи вийшли за $1 сторінок.",en:"Journal is full: entries exceed $1 pages."}],
