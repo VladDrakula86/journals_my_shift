@@ -599,7 +599,7 @@ PGX=page;
   const l=pg%2?pg-1:pg;
   $("book").innerHTML=page(l,"L")+page(l+1,"R");info=`Стр. ${l||""}${l?"–":""}${Math.min(l+1,nPages)} из ${nPages}`;
  }else{$("book").innerHTML=page(pg,"S");info=pg===0?"Титульный лист":`Стр. ${pg} из ${nPages}`}
- $("pinfo").textContent=info;
+ $("pinfo").textContent=info+" · v9";
  const l=latest(),ap=approved(),cw=canWrite();
  $("composer").hidden=!(l&&cw&&(flat()||!l.closed));$("rspw").hidden=flat();
  const m0=prof[uid]||{},canAcc=!!(l&&ap&&sameDept()&&okEdit()&&(isOwner||(m0.team&&m0.team!==l.team))&&l.closed&&!l.accBy);
