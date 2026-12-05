@@ -121,9 +121,9 @@ label.r{display:flex;gap:8px;align-items:center;margin:4px 0}label.r input[type=
 .kfl{display:flex;gap:8px;align-items:center;margin:4px 0;flex-wrap:wrap}.kfl span{min-width:210px;font-size:13px;opacity:.9}.kfl input{flex:1;min-width:200px}
 .pp{width:100%;flex:1}.ppl{max-height:160px;overflow:auto;display:flex;flex-wrap:wrap;gap:4px 12px;padding:6px;border:1px solid #8884;border-radius:8px;margin:4px 0}.ppsel{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
 #accts details{margin:10px 0}#accts summary{cursor:pointer;padding:6px 0}#accts table{width:100%;border-collapse:collapse}#accts td,#accts th{padding:4px 6px;text-align:left;vertical-align:middle}
-.row.tab>div{padding:0 4px;font-size:16px;line-height:var(--rh);border-right:1px solid #6b829977;overflow-wrap:anywhere;white-space:pre-wrap;min-width:0}
-.row.tab>div:last-child{border-right:0}.row.tab.tall{min-height:calc(var(--rh)*2)}.row.tab.mine:hover{background:#ffe9a855}
-.ph.tabh{height:calc(var(--rh)*2);font-size:9px;line-height:1.05;margin-left:22px;margin-right:22px}.ph.tabh div{padding:1px 2px}
+.row.tab>div{padding:0 6px;font-size:19px;line-height:var(--rh);border-right:1px solid #6b829977;overflow-wrap:anywhere;white-space:pre-wrap;min-width:0}
+.row.tab>div:last-child{border-right:0}.row.tab{min-height:var(--mh,var(--rh))}.row.tab.mine:hover{background:#ffe9a855}
+.ph.tabh{height:calc(var(--rh)*2);font-size:11px;line-height:1.05;margin-left:22px;margin-right:22px}.ph.tabh div{padding:1px 2px}
 .row.tab>div{border-right:0}
 .pb.tbl:before,.pb.tbl:after{display:none}
 .vls{position:absolute;top:0;bottom:0;left:0;right:0;pointer-events:none;z-index:0}.vls i{position:absolute;top:0;bottom:0;border-left:2px solid #6b8299}
@@ -529,11 +529,11 @@ const stOf=(u,k)=>`font-family:'${fontOf(u)}';color:${INKS[k||0]}`;
 const shg=(s,w)=>({sgV:s[w+"SgV"],sgS:s[w+"SgS"],sgX:s[w+"SgX"],sgY:s[w+"SgY"],nosg:s[w+"NoSg"]});
 const hm=(h,m,f)=>h==null?`${esc(f)}<sup>00</sup>`:`${+h}<sup>${esc(m)}</sup>`;
 function blocks(){
- const out=[],A=(m,g,at,id)=>out.push({m,g,at,id});let no=0;
+ const out=[],A=(m,g,at,id,m2)=>out.push({m,g,at,id,m2});let no=0;
  [...shifts].sort((a,b)=>a.createdAt-b.createdAt).forEach(s=>{
   const st=stOf(s.by,s.ink),sa=`data-s="${s.id}"`,mc=canEdit(s.by)?"mine":"";
   if(flat()){entries.filter(e=>e.shift===s.id).sort((a,b)=>a.ts-b.ts).forEach(e=>{
-   if(isTab()&&tabVals(e))A(tabRow(e,prof[e.sgBy||e.uid],e,++no),1,e.at,e.id);
+   if(isTab()&&tabVals(e)){const n1=++no,uu=prof[e.sgBy||e.uid];A(tabRow(e,uu,e,n1,0),1,e.at,e.id,tabRow(e,uu,e,n1,1))}
    else A(row(stOf(e.uid,e.ink),`${sdate(e.ts)}<br>${esc(e.time)}`,(e.type==="sign"?"":rich(txOf(e)))+sgOf(prof[e.sgBy||e.uid],e),rich(e.vz||""),canEdit(e.uid)?"mine":"",`data-e="${e.id}"`),1,e.at,e.id)});return}
   A(row(st,`${esc(s.d)}.${esc(s.m)}.${esc(s.y)}`,`Смена №${esc(s.num)} с ${hm(s.fh,s.fm,s.f)} до ${hm(s.uh,s.um,s.to)}`,"","ctr "+mc,sa),1,s.at);
   s.crew.forEach(c=>A(row(st,"",`${esc(c.pos)} ${esc(c.name)}`,"","ctr "+mc,sa),0));
@@ -563,29 +563,32 @@ function renderBook(){
  $("wrap").className=isOwner?"ow":"";curK=k;
  $("wrap").style.cssText=`--W:${PW}px;--H:${PH}px;--c1:100px;--c3:150px;--fs:24px;--rh:28px;width:${stageW*k}px;height:${PH*k}px`;
  $("book").style.cssText=`width:${stageW}px;height:${PH}px;transform:scale(${k})`;
- const bl=blocks(),m=$("meas");
- m.innerHTML=`<div class="pb" style="height:auto;background:none">${bl.map(b=>b.m).join("")}</div>`;
- const hs=[...m.querySelectorAll(".row")].map(r=>Math.max(28,Math.ceil(r.offsetHeight/28)*28));
- const T0=isTab(),pages=T0?[[],[]]:[[]],pe=[];let cur=T0?36:0;placed={};
- bl.forEach((b,i)=>{const h=hs[i]/28;
+ const bl=blocks(),m=$("meas"),T0=isTab();
+ const mm=x=>x.replace(/@HT@/g,"56px").replace(/@H@/g,"28px"),fin=(x,h)=>x.replace(/@HT?@/g,h*28+"px"),blank='<div class="row"><div></div><div></div><div></div></div>';
+ const meas=k=>{m.innerHTML=`<div class="pb" style="height:auto;background:none">${bl.map(b=>mm(k?(b.m2||blank):b.m)).join("")}</div>`;return[...m.querySelectorAll(".row")].map(r=>Math.max(28,Math.ceil(r.offsetHeight/28)*28))};
+ const hs=meas(0),hs2=T0?meas(1):null;
+ const pages=[[]],pe=[];let cur=0;placed={};
+ bl.forEach((b,i)=>{const h=Math.max(hs[i],hs2?hs2[i]:0)/28;
   let st=cur%36===0?cur:cur+b.g;if(b.at!=null&&b.at>st)st=b.at;
   if(st%36+h>36)st=(Math.floor(st/36)+1)*36;
-  const p=Math.floor(st/36),r=st%36;while(pages.length<=p)pages.push([]);
-  pages[p].push(SP.repeat(r-(pe[p]||0))+b.m);pe[p]=r+h;cur=st+h;
-  if(b.id)placed[b.id]={p:p+1,r:r+1}});
+  const sp=Math.floor(st/36),r=st%36,pl=T0?1+2*sp:sp;
+  while(pages.length<=pl+(T0?1:0))pages.push([]);
+  pages[pl].push(SP.repeat(r-(pe[pl]||0))+fin(b.m,h));pe[pl]=r+h;
+  if(T0){const pr=pl+1;pages[pr].push(SP.repeat(r-(pe[pr]||0))+(b.m2?fin(b.m2,h):""));pe[pr]=r+h}
+  cur=st+h;if(b.id)placed[b.id]={p:pl+1,r:r+1}});
  let pk=null;
- if(pickAt!=null){let st=Math.max(pickAt,cur%36===0?cur:cur+1);if(st%36+1>36)st=(Math.floor(st/36)+1)*36;pk={p:Math.floor(st/36)+1,r:st%36}}
+ if(pickAt!=null){let st=Math.max(pickAt,cur%36===0?cur:cur+1);if(st%36+1>36)st=(Math.floor(st/36)+1)*36;pk={p:T0?2+2*Math.floor(st/36):Math.floor(st/36)+1,r:st%36}}
  $("pickt").textContent=pk?`стр. ${pk.p}, строка ${pk.r+1}`:"продолжение после предыдущей записи";$("pickc").hidden=!pk;
  used=pages.length;while(pages.length<maxp())pages.push([]);
  nPages=pages.length;m.innerHTML="";
  if(used>maxp())$("msg").textContent=`Журнал заполнен: записи вышли за ${maxp()} страниц.`;
  if(pg>nPages)pg=nPages;if(pg<(isWide()?1:0))pg=isWide()?1:0;
- const kh=(KINDS[J.kind]||KINDS.oper).h,hd=isTab()?tabHead():`<div class="ph"><div>${kh[0]}</div><div>${kh[1]}</div><div>${kh[2]}</div></div>`;
+ const kh=(KINDS[J.kind]||KINDS.oper).h,hd=isTab()?"":`<div class="ph"><div>${kh[0]}</div><div>${kh[1]}</div><div>${kh[2]}</div></div>`;
  const page=(n,side)=>{
   if(n===0)return `<div class="page ${side}">${titlePage()}</div>`;
   if(n===1&&isTab())return infoPage(side);
   if(n>nPages||n<0)return `<div class="page ${side}"></div>`;
-  return `<div class="page ${side}">${hd}<div class="pb${isTab()?" tbl":""}" data-p="${n}">${isTab()?vls():""}${pages[n-1].join("")}${pk&&pk.p===n?`<div class="pick" style="top:${pk.r*28}px"></div>`:""}</div><div class="pn">— ${n} —</div></div>`;
+  return `<div class="page ${side}">${isTab()?tabHead(n%2):hd}<div class="pb${isTab()?" tbl":""}" data-p="${n}">${isTab()?vls(n%2):""}${pages[n-1].join("")}${pk&&(pk.p===n||(isTab()&&pk.p+1===n))?`<div class="pick" style="top:${pk.r*28}px"></div>`:""}</div><div class="pn">— ${n} —</div></div>`;
  };
 PGX=page;
  let info;
@@ -695,7 +698,7 @@ function openSig(id,w){let g,nos;
   const lb=sh[w+"Label"]||(w==="hand"?"Смену сдал:":"Смену принял:");
   sdHtml=u=>row(stOf(sdBy,w==="hand"?sh.handInk:sh.accInk),"",`${esc(lb)} ${esc(sh[w+"Name"]||prof[sdBy]?.name)}`+sgOf(u,{...sdv}),"","ctr big")}
  else{const x=entries.find(q=>q.id===id);if(!x)return;sdBy=x.sgBy||x.uid;g=x;nos=!!x.nosg;
-  sdHtml=u=>(isTab()&&tabVals(x))?tabRow(x,u,{...sdv},0):row(stOf(x.uid,x.ink),esc(x.time),(x.type==="sign"?"":rich(txOf(x)))+sgOf(u,{...sdv}),rich(x.vz||""))}
+  sdHtml=u=>(isTab()&&tabVals(x))?tabRow(x,u,{...sdv},0,sigHalf()).replace(/@HT?@/g,"56px"):row(stOf(x.uid,x.ink),esc(x.time),(x.type==="sign"?"":rich(txOf(x)))+sgOf(u,{...sdv}),rich(x.vz||""))}
  sdT={id,w};sdv={sgS:g.sgS||60,sgX:g.sgX||0,sgY:g.sgY||0,sgV:g.sgV};
  $("sdur").hidden=!isOwner;if(isOwner){$("sdu").innerHTML=Object.keys(prof).map(i=>`<option value="${i}">${esc(prof[i].name)}</option>`).join("");$("sdu").value=sdBy}
  $("sds").value=sdv.sgS;$("sdn").checked=nos;$("sd").showModal();drawPv()}
@@ -877,16 +880,19 @@ const KINDS={
 const isTab=()=>!!(J&&KINDS[J.kind]&&KINDS[J.kind].cols),flat=()=>!!(J&&(J.offshift||isTab()));
 const tabVals=e=>{try{if(e&&typeof e.text==="string"&&e.text[0]==="§"){const a=JSON.parse(e.text.slice(1));if(Array.isArray(a))return a}}catch(_){}return null};
 const txOf=e=>{const v=tabVals(e);return v?v.filter(Boolean).join("; "):(e.text||"")};
-const tabTpl=c=>c.map(x=>`minmax(0,${x[1]}fr)`).join(" ");
-const tabHead=()=>{const c=KINDS[J.kind].cols;return`<div class="ph tabh" style="grid-template-columns:${tabTpl(c)}">${c.map(x=>`<div>${x[0]}</div>`).join("")}</div>`};
-function tabRow(e,u,sg,no){
- const c=KINDS[J.kind].cols,v=tabVals(e)||[],tall=c.some(x=>x[2]==="sig");
- const cells=c.map((x,i)=>{const f=x[2]||"";
+const tabSplit=c=>{const t=c.reduce((x,y)=>x+y[1],0);let acc=0,best=1,bd=1e9;for(let m=1;m<c.length;m++){acc+=c[m-1][1];const d=Math.abs(acc-(t-acc));if(d<bd){bd=d;best=m}}return best};
+const tabCols=h=>{const c=KINDS[J.kind].cols,m=tabSplit(c);return h?c.slice(m).map((x,i)=>[x,m+i]):c.slice(0,m).map((x,i)=>[x,i])};
+const tabTpl=l=>l.map(([x])=>`minmax(0,${x[1]}fr)`).join(" ");
+const tabHead=h=>{const l=tabCols(h);return`<div class="ph tabh" style="grid-template-columns:${tabTpl(l)}">${l.map(([x])=>`<div>${x[0]}</div>`).join("")}</div>`};
+const sigHalf=()=>{const c=KINDS[J.kind].cols,k=c.findIndex(x=>x[2]==="sig");return k>=0&&k>=tabSplit(c)?1:0};
+function tabRow(e,u,sg,no,half){
+ const c=KINDS[J.kind].cols,v=tabVals(e)||[],tall=c.some(x=>x[2]==="sig"),l=tabCols(half);
+ const cells=l.map(([x,i])=>{const f=x[2]||"";
   if(f==="no")return`<div class="tc">${no||""}</div>`;
   if(f==="who")return`<div class="tc">${esc((prof[e.sgBy||e.uid]||prof[e.uid]||{}).name||"")}</div>`;
   if(f==="sig")return`<div class="tc">${sgOf(u,{...sg,sgS:(sg&&sg.sgS)||36})}</div>`;
   return`<div class="tc">${rich(v[i]||"")}</div>`}).join("");
- return`<div class="row c tab${tall?" tall":""} ${canEdit(e.uid)?"mine":""}" data-e="${e.id}" style="${stOf(e.uid,e.ink)};grid-template-columns:${tabTpl(c)}">${cells}</div>`}
+ return`<div class="row c tab ${canEdit(e.uid)?"mine":""}" data-e="${e.id}" style="--mh:${tall?"@HT@":"@H@"};${stOf(e.uid,e.ink)};grid-template-columns:${tabTpl(l)}">${cells}</div>`}
 const INFO={
  permit:["Журнал предназначен для учёта работ, выполняемых в электроустановках по нарядам-допускам и распоряжениям.","При работах по наряду-допуску в журнале оформляется только первичный допуск: заполняются графы 2, 3, 9 и 10 (номер наряда, место и наименование работы, начало и окончание работы).","При работах по распоряжению заполняются все графы, кроме графы 2. В графе 8 расписываются работник, проводивший целевой инструктаж, и работник, получивший его.","Факт допуска к работе обязательно фиксируется также записью в оперативном журнале.","Срок хранения журнала — один месяц со дня записи об окончании работ по последнему наряду или распоряжению, зарегистрированному в журнале."],
  dosi:["Журнал предназначен для регистрации результатов дозиметрического контроля в помещениях и на рабочих местах: мощности дозы γ-излучения и загрязнения поверхностей β-активными веществами.","Запись делает дозиметрист, проводивший замер, и заверяет её своей подписью. Указываются дата, время, помещение (точка измерения), мощность дозы в мР/ч, загрязнение в част./см²·мин, тип и номер прибора.","При превышении допустимых уровней принятые меры записываются в графе «Примечание»."],
@@ -904,7 +910,7 @@ const INFO={
 function infoPage(side){const L=INFO[J.kind]||["Записи вносят только лица, имеющие на это право. Каждая запись заверяется подписью записавшего."];
  return`<div class="page ${side}"><div class="info"><h3>${esc(J.name||"Журнал")}</h3><h4>Сведения о ведении журнала</h4>${L.map((t,i)=>`<p>${i+1}. ${esc(t)}</p>`).join("")}
  <div class="ft"><p>Журнал пронумерован, прошнурован и скреплён печатью. Всего листов: ${maxp()}.</p><div class="ln"><span></span><span></span></div><div class="ln" style="margin-top:2px"><em style="flex:1">Ответственный за ведение журнала (подпись)</em><em style="flex:1">(Ф.И.О.)</em></div></div></div><div class="pn">— 1 —</div></div>`}
-const vls=()=>{const c=KINDS[J.kind].cols,t=c.reduce((a,x)=>a+x[1],0);let acc=0;return`<div class="vls">${c.slice(0,-1).map(x=>{acc+=x[1];return`<i style="left:${acc/t*100}%"></i>`}).join("")}</div>`};
+const vls=h=>{const l=tabCols(h),t=l.reduce((x,[y])=>x+y[1],0);let acc=0;return`<div class="vls">${l.slice(0,-1).map(([y])=>{acc+=y[1];return`<i style="left:${acc/t*100}%"></i>`}).join("")}</div>`};
 const fillDef=()=>{$("kf").querySelectorAll('.kfi[data-a="date"]').forEach(i=>{i.value=sdate(Date.now());i.dataset.d=i.value});$("kf").querySelectorAll('.kfi[data-a="time"]').forEach(i=>{i.value=nowS().slice(0,5);i.dataset.d=i.value})};
 const jKind=()=>{const k=$("jkind").value||"oper",old=jEd&&(jrs.find(x=>x.id===jEd)||{}).kind;return k!=="oper"||old?{kind:k}:{}};
 function openJ(id){if(!isOwner)return;jEd=id;const j=id?jrs.find(x=>x.id===id):null,ds=depts.length?depts:DEPT;
