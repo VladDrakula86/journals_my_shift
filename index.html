@@ -521,7 +521,9 @@ const ekey=(e,sh)=>{const v=tsec(e.time),h0=sh&&sh.fh!=null?+sh.fh:0;return v+(M
 const row=(st,t,tx,vz,cls,attrs)=>`<div class="row c ${cls||""}" ${attrs||""} style="${st}"><div class="t">${t}</div><div class="tx">${tx}</div><div class="vz">${vz||""}</div></div>`;
 const SP=`<div class="row"><div></div><div></div><div></div></div>`;
 const sigSrc=(u,v)=>{const a=(u&&u.sigs&&u.sigs.length)?u.sigs:(u&&u.sig?[u.sig]:[]);return a.length?a[(v!=null?+v:0)%a.length]:""};
-const rndSig=id=>Math.floor(Math.random()*Math.max(1,((prof[id]||{}).sigs||[]).length));
+const rndSig=id=>{const n=Math.max(1,((prof[id]||{}).sigs||[]).length);if(n<2)return 0;
+ const last=entries.filter(e=>e.uid===id&&e.sgV!=null).sort((a,b)=>b.ts-a.ts)[0],prev=last?(+last.sgV)%n:-1;
+ let k;do{k=Math.floor(Math.random()*n)}while(k===prev);return k};
 const sgOf=(u,e)=>{if(!u?.sig||e?.nosg)return"";const h=e?.sgS||60;
  return`<span class="sg"><img src="${sigSrc(u,e&&e.sgV)}" alt="" style="height:${h}px;left:${10+(e?.sgX||0)}px;top:calc(var(--rh)/2 - ${h/2}px + ${e?.sgY||0}px)"></span>`};
 const fmt=s=>s?`${s.d}.${s.m}.${s.y}`:"";
@@ -599,7 +601,7 @@ PGX=page;
   const l=pg%2?pg-1:pg;
   $("book").innerHTML=page(l,"L")+page(l+1,"R");info=`Стр. ${l||""}${l?"–":""}${Math.min(l+1,nPages)} из ${nPages}`;
  }else{$("book").innerHTML=page(pg,"S");info=pg===0?"Титульный лист":`Стр. ${pg} из ${nPages}`}
- $("pinfo").textContent=info+" · v11";
+ $("pinfo").textContent=info+" · v12";
  const l=latest(),ap=approved(),cw=canWrite();
  $("composer").hidden=!(l&&cw&&(flat()||!l.closed));$("rspw").hidden=flat();
  const m0=prof[uid]||{},canAcc=!!(l&&ap&&sameDept()&&okEdit()&&(isOwner||(m0.team&&m0.team!==l.team))&&l.closed&&!l.accBy);
