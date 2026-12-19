@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MIRNIY ATOM · Оперативный журнал смены</title>
+<title>MIRNIY ATOM · Работа оперативной смены</title>
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEVUZqyUq9s1YLcoV7bq7fLP0thxktSprLOYlqnj5eqcGBjMqKiSbGwyY8VEarZvc3o9ZbcAAP92dv8farQAf/8iImR2jKm3t+u+xsbAw8wAf39GQjt1eIBFbsB7g5bAPT3MT08TJzo/P78A//9APDSRbZG4vMT9/f0AAAApWLjn5+gXSrDY2dlZWFanp6crXcGOp9nGx8e2trdJSEZoaGiYmJh2dndOdsf///8pKSmJhocCAgI2NjU3YrsYGBhnitCoBDs6AAAAQHRSTlMY/6ro3mD/E/+l/////1QHcgECAwIHDxf/OQL///////8NBAH/B0H+APz+//7+/v7//v7//v7+/wL+/v/+/P//2DpuPwAABBdJREFUeNptVomCojoQDIqA43rNtbPH2913BhISuZFD+P+/2uqACvOmVQSp6q6uDiDzp8GeabPbLUwcdgyHRzaHTPb3gLPDIghOpyAYtssFAMfHjwnYZYtga8DXAGmx8/2nDwh/PxN8QEs5bJcDZwnQ/j0BVQ8GvpRB6VgRhVNelkRFlX9vQHb9el0QHGgg+/KCKHvw+sBQUORxSmA+W5r0gJdLKbclYoudPyyrN7oubGyEDXoMXl6i6CIDx/F+FFlW/PCs/iQDyypNS2zA0ubr11eDL+mU42VKFXWe14VKM8/ZokpPDNTYj4S/fNIvewsfT6k85GMIrZTnyCCypOnj+TiY7x+2hI+ktIpvms8iSbMokFFEjMWAfjyywOiBXKX4/6JIra2MHGLsyB28SNAFeqy0HkHxJ0Q8HuT/0LkSU1y6Lz4Dg/yMSmmp+pbWe3jwbgf6myWRMAi2B/+JPVEB6USyL7K7jniz2UxUZY50SNRyfxwKBNEl8No7Qui3Ny3ux6m3DaiE6eJwwoAt6aipP58eHj5NDuM0kg6mYYyCInQQeOnUms20B4TKt5fIzJuRogs6yPIpIBYiFtNxKEciaxDs2A5bKIrS6XlBS2P6A79qOrAdPOr7pTcbmUhsO5kRMu9Eoz0tGLXglNu6mI13M7MVUX8vTRNLXJZkavm9np335i5heJkTjASsiygoi1nPokbMJCVZT8OCTWthC26Ld4SYjJoRFLc5oDZbjxrnkjY/f27eSRq+b4R81nRIkw5nTddXwmqc1MzWUMexnhGyceGsiZBkXcrngwsF3rPBCdVlCecr5nJVZZW+pfiYEKdcA6ZA8O0wropQxNPFFyYh3nNFYVHFIXeZv8auaqApmSSkpuNJgpanjSpCvsbyduFxqxIe3y8gwTe/fm24mKzuEbTy2dm3NQ01EdnN2ZAj+xu/acpTIota8/2ZuT4ZCw9i3uY8rSpg0bIJaKuqlCcVL7qKFK/8M/NRgusOrgpe5W3TJCK8EkKRNE2rq1Cnou5CLtwzCK7/hdPlpgFNmykhNISmDXmO/tKcCtDN7+zT8kgaDTVZ08QcwHAg8LhpFNc5b6uiFWtADeH8YkRlJD9uU30dmYCUVnMFMbxWmMF5IIDncp1AqrE2Uakqcq1z3O5hJM9UNUzkM9SPD5Qz2iCPuGrCGr0lAGdZjVuZ1vAib4RxyL0/slzfpdtKUmV5J0JFEzCyRNdQdrqpU8OThyIYNoetRVfzvIKMpDOMNO+G8f034m9P07P/ssZ82w75MPG2GxZvi0mCuXb9z+8f7Eiwskkz79BpMS6squB0EfjX/NO/DueBggpIWYwXIPj26tU/7z/8c0JVV2vbrO/r2l6v/pykf0fwj2Tc/gtIYNn2erXaj6Xv8RtQtFlU5Qz4vQAAAABJRU5ErkJggg==">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Caveat:wght@500&family=Marck+Script&display=swap" rel="stylesheet">
@@ -130,12 +130,17 @@ label.r{display:flex;gap:8px;align-items:center;margin:4px 0}label.r input[type=
 .info{position:absolute;left:54px;right:54px;top:56px;bottom:70px;font:16px/1.5 Georgia,serif;color:#222;display:flex;flex-direction:column}
 .info h3{margin:0;text-align:center;font:bold 22px/1.25 Georgia,serif;letter-spacing:.5px}.info h4{margin:6px 0 22px;text-align:center;font:italic 15px Georgia,serif;color:#5c5240}
 .info p{margin:0 0 12px;text-align:justify}.info .ft{margin-top:auto;font-size:15px}.info .ln{display:flex;gap:14px;margin-top:26px;align-items:flex-end}.info .ln span{flex:1;border-bottom:1px solid #444;height:18px}.info .ln em{font-size:12px;color:#5c5240;font-style:normal}
+.mj{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid #8883}
+.mcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.mbadge{display:inline-block;padding:6px 14px;border-radius:999px;font-weight:700}.mon{background:#1f7a46;color:#fff}.moff{background:#555;color:#eee}
+.ppadd{border:1px solid #8884;border-radius:8px;padding:6px;margin:4px 0}.ppadd .ppl{display:block;max-height:150px;overflow:auto;border:0;padding:0}.ppi{display:block;padding:5px 8px;border-radius:6px;cursor:pointer;text-decoration:none;color:inherit}.ppi:hover{background:#8883}
+#amat td{vertical-align:top}#amat .chip2{display:block;margin:2px 0}#amat .na{background:#8882}
 </style></head><body><aside id="pres" hidden><div class="pt">Актив сайта</div>
  <div class="pc"><span class="dot on"></span> <span>Сейчас на сайте:</span> <b id="pcnt">0</b></div>
  <div id="plist2"></div>
  <details id="poff"><summary><span>Не в сети</span> <span id="pocnt"></span></summary><div id="plist3"></div></details></aside>
 <main>
-<div class="bar"><div class="brand"><span class="logo" role="img" aria-label="MIRNIY ATOM"></span><div><div class="bn">MIRNIY ATOM</div><h1>Оперативный журнал смены</h1></div></div><div id="lang" class="g" data-ru><button data-l="uk" class="ghost" type="button">UA</button><button data-l="ru" class="ghost" type="button">RU</button><button data-l="en" class="ghost" type="button">EN</button></div><span id="yrb" class="hint" data-ru style="font-weight:700"></span><div id="bar"></div></div>
+<div class="bar"><div class="brand"><span class="logo" role="img" aria-label="MIRNIY ATOM"></span><div><div class="bn">MIRNIY ATOM</div><h1>Работа оперативной смены</h1></div></div><div id="lang" class="g" data-ru><button data-l="uk" class="ghost" type="button">UA</button><button data-l="ru" class="ghost" type="button">RU</button><button data-l="en" class="ghost" type="button">EN</button></div><span id="yrb" class="hint" data-ru style="font-weight:700"></span><div id="bar"></div></div>
 <div id="msg" class="hint"></div>
 <div id="auth" class="card" hidden style="max-width:460px;margin:30px auto"><div style="text-align:center"><span class="logo lg"></span><div class="bn" style="font:800 20px system-ui;letter-spacing:.24em;color:var(--acc);margin:6px 0 10px">MIRNIY ATOM</div></div>
  <div class="g"><b id="tlog">Вход</b></div>
@@ -152,12 +157,21 @@ label.r{display:flex;gap:8px;align-items:center;margin:4px 0}label.r input[type=
  <b>Первый вход: ваше имя и подписи</b>
  <div class="g"><input id="rn" placeholder="Фамилия И.О." style="flex:1;min-width:180px"></div>
  <p class="hint">Нарисуйте свою подпись (мышью или пальцем):</p>
- <div id="sgholder"><div id="sgw"><div class="g" id="sgtabs"></div><canvas id="sg" width="560" height="280"></canvas><div class="g"><button class="ghost" id="sgclr" type="button">Очистить</button></div></div></div>
+ <div id="sgholder"><div id="sgw"><div class="g" id="sgtabs"></div><canvas id="sg" width="560" height="280"></canvas><div class="g"><button class="ghost" id="sgclr" type="button">Очистить</button><button class="ghost" id="sgup" type="button">📁 Загрузить изображение</button><input type="file" id="sgfile" accept="image/*" hidden></div></div></div>
  <div class="g"><button class="ghost" id="sgc" hidden>Очистить</button><button id="rok">Сохранить и войти</button><button class="ghost" id="rlo" type="button">Выйти</button></div>
 </div>
+<dialog id="ad"><b>Новый аккаунт</b>
+ <p class="hint" id="adw"></p>
+ <div class="g"><input id="adl" placeholder="Логин (латиницей)" autocapitalize="none" style="flex:1;min-width:160px"></div>
+ <div class="g"><input id="adp" placeholder="Пароль" style="flex:1;min-width:160px"><button class="ghost" id="adg" type="button">Сгенерировать</button></div>
+ <div class="g"><input id="adn" placeholder="Фамилия И.О." style="flex:1;min-width:160px"></div>
+ <div class="g"><span>Почерк:</span><select id="adf"></select><span>Привилегия:</span><select id="adv"></select></div>
+ <div class="g"><button id="adc" type="button">Создать аккаунт</button><button class="ghost" id="adx" type="button">Закрыть</button></div>
+ <p class="hint" id="adi"></p>
+</dialog>
 <div id="app" hidden>
  <div id="big" class="card"></div>
- <div class="g" id="tabs"><button id="tabJ" type="button">Журналы</button><button class="ghost" id="tabC" type="button">Состав смены</button><button class="ghost" id="tabS" type="button">График смен</button><button class="ghost" id="tabD" type="button">Документы</button><button class="ghost" id="tabA" type="button" hidden>Аккаунты</button><span id="clk" class="clk" data-ru></span></div>
+ <div class="g" id="tabs"><button id="tabJ" type="button">Журналы</button><button class="ghost" id="tabC" type="button">Состав смены</button><button class="ghost" id="tabS" type="button">График смен</button><button class="ghost" id="tabD" type="button">Документы</button><button class="ghost" id="tabM" type="button">Мой аккаунт</button><button class="ghost" id="tabA" type="button" hidden>Аккаунты</button><span id="clk" class="clk" data-ru></span></div>
  <div id="lib">
   <div class="g" id="depts"></div>
   <div class="g"><button id="jnew" hidden>＋ Новый журнал</button></div>
@@ -166,7 +180,11 @@ label.r{display:flex;gap:8px;align-items:center;margin:4px 0}label.r input[type=
  <div id="sched" hidden></div>
  <div id="roster" hidden></div>
  <div id="docs" hidden></div>
+ <div id="mine" hidden></div>
  <div id="accts" hidden>
+  <div class="card"><div class="g"><b>Реестр аккаунтов по составу смены</b></div>
+   <p class="hint">Нажмите ＋ в нужной ячейке: цех, должность и смена закрепятся за аккаунтом автоматически. Руководство — в колонке «Без смены».</p>
+   <div class="sw" id="amat"></div></div>
   <details id="abulk" class="card" open><summary><b>Массовое создание аккаунтов</b></summary>
    <p class="hint"><span>Каждая строка — один человек:</span> <b>Фамилия И.О.; цех; смена; должность</b>. <span>Цех, смена и должность не обязательны.</span> <span>Разделитель «;» или Tab (можно вставлять из Excel). Логины и пароли создаются автоматически.</span></p>
    <textarea id="bkt" rows="7" style="width:100%" placeholder="Сайко В.С.; ЭЦ; 1 (А); НСС"></textarea>
@@ -334,6 +352,16 @@ function sgReset(list){sgSlots=[0,1,2].map(i=>(list&&list[i])||null);sgCur=-1;sg
 function sgAll(){sgStore();return sgSlots.filter(Boolean)}
 $("sgtabs").onclick=e=>{const b=e.target.closest("[data-sg]");if(b)sgShow(+b.dataset.sg)};
 $("sgclr").onclick=()=>{cx.clearRect(0,0,cv.width,cv.height);drew=false;sgSlots[sgCur]=null;sgDirty=false;sgTabs()};
+$("sgup").onclick=()=>$("sgfile").click();
+$("sgfile").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+ const im=new Image(),u=URL.createObjectURL(f);
+ im.onload=()=>{URL.revokeObjectURL(u);
+  const t=document.createElement("canvas");t.width=cv.width;t.height=cv.height;const x=t.getContext("2d");
+  const k=Math.min((t.width-20)/im.width,(t.height-20)/im.height),w=im.width*k,h=im.height*k;x.drawImage(im,(t.width-w)/2,(t.height-h)/2,w,h);
+  const d=x.getImageData(0,0,t.width,t.height),a=d.data;
+  for(let i=0;i<a.length;i+=4){const m=Math.min(a[i],a[i+1],a[i+2]),al=m>=235?0:m<=200?255:(235-m)/35*255;a[i+3]=Math.min(a[i+3],al)}
+  x.putImageData(d,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(t,0,0);drew=true;sgDirty=true;sgStore();sgTabs()};
+ im.onerror=()=>toast("Не удалось прочитать изображение");im.src=u};
 cv.addEventListener("pointerup",()=>{sgDirty=true});sgReset(null);
 $("rlo").onclick=()=>sb.auth.signOut();
 $("rok").onclick=()=>safe(async()=>{
@@ -362,8 +390,25 @@ function onShift(){const l=latest(),m=prof[uid]||{};return !!(l&&!l.closed&&l.te
 const sameDept=()=>isOwner||!!((prof[uid]||{}).deptId&&prof[uid].deptId===J.deptId);
 const canNew=()=>isOwner||(approved()&&sameDept()&&okEdit()&&!!(prof[uid]||{}).team);
 const parseTimes=t=>String(t||"08:00, 20:00").split(/[\s,;]+/).filter(x=>/^\d{1,2}:\d{2}$/.test(x)).map(x=>{const[h,m]=x.split(":").map(Number);return h*60+m}).sort((a,b)=>a-b);
+const slotRng=x=>{const m=String(x).match(/(\d{1,2})(?::(\d{2}))?\s*[–—-]\s*(\d{1,2})(?::(\d{2}))?/);return m?[+m[1]*60+(+m[2]||0),+m[3]*60+(+m[4]||0)]:null};
+const inRng=(r,t)=>!!r&&(r[0]<r[1]?(t>=r[0]&&t<r[1]):(t>=r[0]||t<r[1]));
+const cellsOf=d=>setOf("roster:"+d.getFullYear()+"-"+pad(d.getMonth()+1)).cells||{};
+function graphNow(){
+ const now=siteNow();if(!teams.length||!Object.keys(cellsOf(now)).length)return null;
+ const sl=slotList(),mn=now.getHours()*60+now.getMinutes(),k=sl.findIndex(x=>inRng(slotRng(x),mn));if(k<0)return null;
+ const teamAt=(d,kk)=>{const c=cellsOf(d);return teams.find(t=>c[t+"|"+d.getDate()+"|"+kk])||null};
+ const team=teamAt(now,k);if(!team)return null;
+ let next=null;
+ for(let st=1;st<=sl.length*3&&!next;st++){const kk=k+st,d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+Math.floor(kk/sl.length)),q=kk%sl.length,t2=teamAt(d,q),r=slotRng(sl[q]);
+  if(t2&&t2!==team&&r)next=new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,r[0]).getTime()}
+ return{team,next}}
+function nextWork(team){if(!team)return null;const now=siteNow(),sl=slotList();
+ for(let off=0;off<62;off++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+off),c=cellsOf(d);
+  for(let k=0;k<sl.length;k++){if(!c[team+"|"+d.getDate()+"|"+k])continue;const r=slotRng(sl[k]);if(!r)continue;const st=new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,r[0]).getTime();if(st>now.getTime())return{at:st,label:sl[k]}}}
+ return null}
 function schedInfo(){
  if(!teams.length)return null;const r=shRule||{};
+ if(r.mode!=="manual"){const g=graphNow();if(g)return{team:g.team,auto:true,graph:true,next:g.next}}
  if(r.mode!=="auto")return{team:r.manualTeam||"",auto:false};
  const times=parseTimes(r.times);
  if(!times.length||!r.anchorTeam||!r.anchorAt)return{team:r.anchorTeam||"",auto:true};
@@ -377,7 +422,7 @@ function schedLine(l){const si=schedInfo();if(!si||!si.team)return"";
  return `<div class="hint"><span>По графику сейчас:</span> <b>${esc(si.team)}</b>${(!l||l.team!==si.team)?` <span class="warn">⚠ в журнале ещё не оформлена эта смена</span>`:""}</div>`}
 function renderBig(){
  const i=schedInfo(),el=$("big"),btn=isOwner?` <button id="rbtn">⚙ Настроить смену</button>`:"";
- el.innerHTML=(i&&i.team?`<div class="bigt"><span>ТЕКУЩАЯ СМЕНА №</span><b>${esc(i.team)}</b></div><div class="hint">${i.auto?"<span>автоматически по времени</span>":"<span>установлена вручную</span>"}${i.next?` · <span>следующая смена в</span> ${hhmm(i.next)}`:""}</div>`:`<div class="bigt"><span>ТЕКУЩАЯ СМЕНА №</span> <span>не установлена</span></div>`)+btn}
+ el.innerHTML=(i&&i.team?`<div class="bigt"><span>ТЕКУЩАЯ СМЕНА №</span><b>${esc(i.team)}</b></div><div class="hint">${i.graph?"<span>по графику смен</span>":i.auto?"<span>автоматически по времени</span>":"<span>установлена вручную</span>"}${i.next?` · <span>следующая смена в</span> ${hhmm(i.next)}`:""}</div>`:`<div class="bigt"><span>ТЕКУЩАЯ СМЕНА №</span> <span>не установлена</span></div>`)+btn}
 $("big").onclick=e=>{if(!e.target.closest("#rbtn"))return;const i=schedInfo()||{};
  $("rteam").innerHTML=teams.map(t=>`<option>${esc(t)}</option>`).join("");$("rteam").value=i.team||teams[0]||"";
  document.querySelector(`input[name=rmode][value=${shRule.mode==="auto"?"auto":"manual"}]`).checked=true;$("rtimes").value=shRule.times||"08:00, 20:00";$("rd").showModal()};
@@ -396,21 +441,23 @@ async function setYear(y){$("serr").textContent="";
 $("ssv3").onclick=()=>safe(async()=>{const y=+$("syr").value;if(!(y>=1900&&y<=2200))return toast("Укажите год от 1900 до 2200");await setYear(y)});
 $("srs").onclick=()=>safe(async()=>{await setYear(null)});
 function renderSched(){
- const ds=depts.length?depts:DEPT,cols=teams,cu=(schedInfo()||{}).team,edit=isOwner&&!!sdraft,rows=(edit?sdraft:shSched).rows||[];
- let h=`<div class="g">${isOwner?(edit?`<button id="ssv">Сохранить состав</button><button class="ghost" id="scn">Отмена</button>`:`<button id="sed">✎ Редактировать состав</button>`):""}</div>`;
+ const ds=depts.length?depts:DEPT,cols=teams,cu=(schedInfo()||{}).team,edit=canRoster()&&!!sdraft,ow=edit&&isOwner,rows=(edit?sdraft:shSched).rows||[];
+ let h=`<div class="g">${canRoster()?(edit?`<button id="ssv">Сохранить состав</button><button class="ghost" id="scn">Отмена</button>`:`<button id="sed">✎ Редактировать состав</button>`):""}</div>`;
  if(!cols.length)h+=`<p class="hint">Сначала добавьте смены (бригады) в окне «Управление».</p>`;
- h+=`<div class="sw"><table class="st"><thead><tr><th>ЦЕХ</th><th>ДОЛЖНОСТЬ</th>${cols.map(t=>`<th class="${t===cu?"cur":""}"><span>Смена №</span>${esc(t)}</th>`).join("")}${edit?"<th></th>":""}</tr></thead><tbody>`;
- ds.forEach(d=>{const rs=rows.map((r,i)=>({r,i})).filter(x=>x.r.d===d);if(!rs.length&&!edit)return;
-  const n=rs.length+(edit?1:0);
-  rs.forEach(({r,i},k)=>{h+=`<tr${k?"":' class="zf"'}>${k?"":`<td class="zone" rowspan="${n}">${esc(d)}</td>`}<td>${edit?`<input list="plist" data-i="${i}" data-k="p" value="${esc(r.p)}">`:esc(r.p)}</td>${cols.map(t=>`<td class="${t===cu?"cur":""}">${edit?`<input data-i="${i}" data-t="${esc(t)}" value="${esc((r.c||{})[t]||"")}">`:esc((r.c||{})[t]||"")}</td>`).join("")}${edit?`<td><button class="ghost" data-rm="${i}">✕</button></td>`:""}</tr>`});
-  if(edit)h+=`<tr${rs.length?"":' class="zf"'}>${rs.length?"":`<td class="zone">${esc(d)}</td>`}<td colspan="${cols.length+(rs.length?2:1)}"><button class="ghost" data-add="${esc(d)}">＋ должность</button></td></tr>`});
+ h+=`<div class="sw"><table class="st"><thead><tr><th>ЦЕХ</th><th>ДОЛЖНОСТЬ</th>${cols.map(t=>`<th class="${t===cu?"cur":""}"><span>Смена №</span>${esc(t)}</th>`).join("")}${ow?"<th></th>":""}</tr></thead><tbody>`;
+ ds.forEach(d=>{const rs=rows.map((r,i)=>({r,i})).filter(x=>x.r.d===d);if(!rs.length&&!ow)return;
+  const n=rs.length+(ow?1:0);
+  rs.forEach(({r,i},k)=>{h+=`<tr${k?"":' class="zf"'}>${k?"":`<td class="zone" rowspan="${n}">${esc(d)}</td>`}<td>${ow?`<input list="plist" data-i="${i}" data-k="p" value="${esc(r.p)}">`:esc(r.p)}</td>${cols.map(t=>`<td class="${t===cu?"cur":""}">${edit?`<input data-i="${i}" data-t="${esc(t)}" value="${esc((r.c||{})[t]||"")}"${canCellEdit(r.d)?"":" disabled"}>`:esc((r.c||{})[t]||"")}</td>`).join("")}${ow?`<td><button class="ghost" data-rm="${i}">✕</button></td>`:""}</tr>`});
+  if(ow)h+=`<tr${rs.length?"":' class="zf"'}>${rs.length?"":`<td class="zone">${esc(d)}</td>`}<td colspan="${cols.length+(rs.length?2:1)}"><button class="ghost" data-add="${esc(d)}">＋ должность</button></td></tr>`});
  $("sched").innerHTML=h+`</tbody></table></div>`}
 $("sched").oninput=e=>{if(!sdraft)return;const i=+e.target.dataset.i;if(isNaN(i)||!sdraft.rows[i])return;
  if(e.target.dataset.k==="p")sdraft.rows[i].p=e.target.value;else if(e.target.dataset.t){(sdraft.rows[i].c=sdraft.rows[i].c||{})[e.target.dataset.t]=e.target.value}};
 $("sched").onclick=e=>{const b=e.target.closest("button");if(!b)return;
  if(b.id==="sed"){sdraft={rows:JSON.parse(JSON.stringify(shSched.rows||[]))};renderSched()}
  else if(b.id==="scn"){sdraft=null;renderSched()}
- else if(b.id==="ssv")safe(async()=>{await db.doc("config/schedule").set({rows:sdraft.rows});sdraft=null;renderSched();toast("Состав сохранён")});
+ else if(b.id==="ssv")safe(async()=>{if(!isOwner){const nm=r=>Object.values(r.c||{}).map(x=>String(x||"").trim().toLowerCase()).filter(Boolean),cnt=l=>l.reduce((m,x)=>(m[x]=(m[x]||0)+1,m),{}),ca=cnt((shSched.rows||[]).flatMap(nm)),cb=cnt(sdraft.rows.flatMap(nm));
+  if(Object.keys(ca).some(k=>(cb[k]||0)<ca[k]))return toast("Нельзя удалять людей из состава — только переставлять")}
+  await db.doc("config/schedule").set({rows:sdraft.rows});sdraft=null;renderSched();toast("Состав сохранён")});
  else if(b.dataset.add){sdraft.rows.push({d:b.dataset.add,p:"",c:{}});renderSched()}
  else if(b.dataset.rm!==undefined){sdraft.rows.splice(+b.dataset.rm,1);renderSched()}};
 // ---- графік змін по місяцях ----
@@ -468,7 +515,7 @@ function tickClock(){const d=siteNow(),loc=locOf(),t=d.toLocaleTimeString(loc,{h
  const rc=$("rclk");if(rc){const n=new Date();rc.textContent=n.toLocaleTimeString(loc,{hour12:false})+" · "+n.toLocaleDateString(loc)}
  const y=$("yrb"),sy=siteYear();if(y)y.textContent=sy?`📅 ${sy}`:""}
 setInterval(tickClock,1000);
-$("tabJ").onclick=()=>{tab="j";all()};$("tabC").onclick=()=>{tab="c";all()};$("tabS").onclick=()=>{tab="s";all()};$("tabD").onclick=()=>{tab="d";all()};$("tabA").onclick=()=>{tab="a";fillNew();fillAcc();loadLogins();all()};
+$("tabJ").onclick=()=>{tab="j";all()};$("tabC").onclick=()=>{tab="c";all()};$("tabS").onclick=()=>{tab="s";all()};$("tabD").onclick=()=>{tab="d";all()};$("tabM").onclick=()=>{tab="m";all()};$("tabA").onclick=()=>{tab="a";fillNew();fillAcc();loadLogins();all()};
 setInterval(()=>{if(!$("app").hidden){renderBig();if(curJ)$("cur").innerHTML=banner(latest())}},30000);
 let docsList=null,docUrl=null,docId=null;
 async function loadDocs(){const{data,error}=await sb.from("documents").select("*").order("created_at",{ascending:false});
@@ -506,11 +553,17 @@ function banner(l){
  if(!l.closed){const w=Object.keys(prof).filter(i=>roles[i]?.approved&&prof[i].team&&prof[i].team===l.team&&prof[i].deptId&&prof[i].deptId===J.deptId&&(!(J.editPos&&J.editPos.length)||J.editPos.includes(roles[i]?.position)));
   h+=`<div class="g"><span>Право записи имеют:</span>${w.length?w.map(i=>`<span class="chip2">${av(prof[i],22)} ${esc(prof[i].name)}</span>`).join(" "):"<span>никого</span>"}</div>`}
  return h+schedLine(l)}
-const canUp=()=>isOwner||/(^|[^а-яёіїєґa-z])гис([^а-яёіїєґa-z]|$)|генеральн\S*\s+директор/i.test((roles[uid]||{}).position||"");
+const myPriv=()=>isOwner?5:(+((roles[uid]||{}).priv)||1),myDeptId=()=>(prof[uid]||{}).deptId;
+const PRIV={1:"Работник",2:"Начальник смены",3:"Начальник подразделения, заместитель",4:"Руководство станции",5:"Модерация сайта"};
+const canReadJ=j=>isOwner||myPriv()>=4||(myPriv()===3&&!!j.deptId&&j.deptId===myDeptId())||(approved()&&(!(j.readPos&&j.readPos.length)||j.readPos.includes(myPos())));
+const canFix=()=>!isOwner&&myPriv()>=2&&!!J&&!!J.id&&canReadJ(J);
+const canRoster=()=>isOwner||myPriv()>=3;
+const canCellEdit=d=>isOwner||myPriv()>=4||(myPriv()===3&&(prof[uid]||{}).dept===d);
+const canUp=()=>isOwner||myPriv()>=3||/(^|[^а-яёіїєґa-z])гис([^а-яёіїєґa-z]|$)|генеральн\S*\s+директор/i.test((roles[uid]||{}).position||"");
 const offOk=()=>!!(J&&J.editPos&&J.editPos.length&&J.editPos.includes(myPos()));
 const tabOk=()=>{const m=prof[uid]||{},si=schedInfo();return!!(m.team&&si&&si.team&&m.team===si.team&&m.deptId&&m.deptId===J.deptId&&okEdit())};
 const canWrite=()=>isOwner||(approved()&&(J&&J.offshift?offOk():(isTab()?tabOk():onShift())));
-const canEdit=by=>isOwner||(by===uid&&canWrite());
+const canEdit=by=>isOwner||canFix()||(by===uid&&canWrite());
 const canMine=by=>isOwner||(!!by&&by===uid&&approved());
 const shade=(h,a)=>{const n=parseInt(h.slice(1),16),c=x=>Math.max(0,Math.min(255,x)).toString(16).padStart(2,"0");return"#"+[(n>>16)+a,(n>>8&255)+a,(n&255)+a].map(c).join("")};
 const onC=h=>{const n=parseInt(h.slice(1),16);return((n>>16)*.3+(n>>8&255)*.59+(n&255)*.11)>150?"#222":"#f1e2b8"};
@@ -601,7 +654,7 @@ PGX=page;
   const l=pg%2?pg-1:pg;
   $("book").innerHTML=page(l,"L")+page(l+1,"R");info=`Стр. ${l||""}${l?"–":""}${Math.min(l+1,nPages)} из ${nPages}`;
  }else{$("book").innerHTML=page(pg,"S");info=pg===0?"Титульный лист":`Стр. ${pg} из ${nPages}`}
- $("pinfo").textContent=info+" · v12";
+ $("pinfo").textContent=info+" · v13";
  const l=latest(),ap=approved(),cw=canWrite();
  $("composer").hidden=!(l&&cw&&(flat()||!l.closed));$("rspw").hidden=flat();
  const m0=prof[uid]||{},canAcc=!!(l&&ap&&sameDept()&&okEdit()&&(isOwner||(m0.team&&m0.team!==l.team))&&l.closed&&!l.accBy);
@@ -781,6 +834,7 @@ function fillAcc(){const ds=depts.length?depts:DEPT,o=a=>a.map(x=>`<option>${esc
  keep("ufd","— все цеха —",ds);keep("uft","— все смены —",teams);keep("ufp","— все должности —",P())}
 function renderUsers(){
  if(!isOwner||tab!=="a"||curJ)return;
+ renderMatrix();
  const q=$("uq").value.trim().toLowerCase(),fd=$("ufd").value,ft=$("uft").value,fp=$("ufp").value,fn=$("ufn").checked,fo=i=>FONTS.indexOf(fontOf(i)),dl=depts.length?depts:DEPT;
  let ids=Object.keys(prof).filter(i=>{const p=prof[i],r=roles[i]||{};return(!q||(p.name||"").toLowerCase().includes(q)||(LOGINS[i]||"").includes(q))&&(!fd||p.dept===fd)&&(!ft||p.team===ft)&&(!fp||r.position===fp)&&(!fn||!r.approved)}).sort((a,b)=>(prof[a].name||"").localeCompare(prof[b].name||""));
  const total=ids.length;ids=ids.slice(0,uLim);
@@ -791,6 +845,7 @@ function renderUsers(){
  ${i===uid?`<td colspan="5" class="hint">владелец</td>`:`<td><select data-p="1"><option value="">—</option>${P().map(x=>`<option${r.position===x?" selected":""}>${esc(x)}</option>`).join("")}</select></td>
  <td><select data-t="1"><option value="">—</option>${teams.map(x=>`<option${p.team===x?" selected":""}>${esc(x)}</option>`).join("")}</select></td>
  <td><select data-d="1"><option value="">—</option>${dl.map(x=>`<option${p.dept===x?" selected":""}>${esc(x)}</option>`).join("")}</select></td>
+ <td><select data-v="1" title="Привилегия">${[1,2,3,4,5].map(n=>`<option value="${n}"${(r.priv||1)===n?" selected":""}>${n}</option>`).join("")}</select></td>
  <td><label><input type="checkbox"${r.approved?" checked":""}> разрешено</label></td>
  <td><button class="ghost" data-pw="1" title="Сменить пароль">🔑</button> <button class="ghost" data-del="1" title="Удалить пользователя?">🗑</button></td>`}</tr>`}).join("")}</table>`:`<p class="hint">Никого не найдено.</p>`;
 }
@@ -838,8 +893,55 @@ $("users").onclick=e=>{const k=e.target.closest("[data-pw]");
  safe(async()=>{fail((await sb.rpc("delete_user",{target:id})).error);await reload("profiles");toast("Пользователь удалён")})};
 $("users").onchange=e=>safe(async()=>{const tr=e.target.closest("tr");if(!tr)return;const id=tr.dataset.u;
  if(e.target.dataset.f)return await db.doc("profiles/"+id).update({font:+e.target.value});
- await db.doc("roles/"+id).set({position:tr.querySelector("[data-p]").value,team:tr.querySelector("[data-t]").value,dept:tr.querySelector("[data-d]").value,approved:tr.querySelector("input").checked});});
+ await db.doc("roles/"+id).set({position:tr.querySelector("[data-p]").value,team:tr.querySelector("[data-t]").value,dept:tr.querySelector("[data-d]").value,approved:tr.querySelector("input").checked,priv:+(tr.querySelector("[data-v]")||{value:1}).value});});
 
+// ---- Мой аккаунт, реестр аккаунтов, создание из ячейки
+const isLeadD=d=>/руковод/i.test(d||"");
+const sameDeptJ=j=>!!j.deptId&&j.deptId===myDeptId();
+const staticWrite=j=>isOwner||(approved()&&(j.offshift?!!(j.editPos&&j.editPos.length&&j.editPos.includes(myPos())):(sameDeptJ(j)&&(!(j.editPos&&j.editPos.length)||j.editPos.includes(myPos())))));
+const canEditJ=j=>staticWrite(j)||(myPriv()>=2&&canReadJ(j));
+const writeNowJ=j=>{if(!staticWrite(j))return false;if(isOwner||j.offshift)return true;const mt=(prof[uid]||{}).team,si=(schedInfo()||{}).team;if(!mt)return false;return(KINDS[j.kind]&&KINDS[j.kind].cols)?mt===si:factTeam(j.id)===mt};
+function renderMine(){
+ const p=prof[uid]||{},r=roles[uid]||{},si=schedInfo()||{},mt=p.team||"",pv=myPriv(),on=!!mt&&mt===si.team,nx=mt?nextWork(mt):null;
+ const jl=(arr,mode)=>arr.length?arr.map(j=>`<div class="mj"><b>${esc(j.name)}</b><span class="hint">${esc(j.dept||"")}${j.offshift?" · ":""}${j.offshift?"<span>вне смены</span>":""}</span>${mode?`<span class="chip2">${mode(j)}</span>`:""}<button class="ghost" data-open="${esc(j.id)}" type="button">Открыть</button></div>`).join(""):`<p class="hint"><span>Нет доступных журналов</span></p>`;
+ const rights=[[1,"Просмотр сайта и доступных журналов"],[1,"Запись в журналах, когда ваша смена на дежурстве"],[2,"Исправление ошибок в записях доступных журналов"],[3,"Перестановка людей в составе смены своего подразделения"],[3,"Загрузка документов"],[3,"Просмотр всех журналов своего подразделения"],[4,"Просмотр всех журналов станции"],[5,"Полное управление сайтом"]].filter(x=>x[0]<=pv);
+ const nxs=nx?(d=>`${pad(d.getDate())}.${pad(d.getMonth()+1)}.${String(d.getFullYear()).slice(-2)} ${hhmm(nx.at)} (${esc(nx.label)})`)(new Date(nx.at)):"";
+ const wr=jrs.filter(canEditJ).sort((a,b)=>(a.name||"").localeCompare(b.name||""));
+ $("mine").innerHTML=`<div class="card"><div class="g">${av(p,56)}<div><b style="font-size:20px">${esc(p.name||"")}</b><div class="hint">${esc(r.position||"—")} · ${esc(p.dept||"—")}</div></div></div>
+ <div class="g"><span>Привилегия:</span><b>${pv}</b><span class="hint">— <span>${PRIV[pv]}</span></span></div></div>
+ <div class="card"><div class="g"><span>Смена:</span><b>${mt?esc(mt):"—"}</b></div>
+ <div class="g">${mt?`<span class="mbadge ${on?"mon":"moff"}"><span>${on?"Сейчас вы на смене":"Сейчас не ваша смена"}</span></span>`:`<span class="mbadge moff"><span>Работа без смены (руководство)</span></span>`}</div>
+ <div class="hint">${si.team?`<span>Сейчас работает смена:</span> <b>${esc(si.team)}</b>`:""}${nx&&!on?` · <span>Ближайшая смена:</span> <b>${nxs}</b>`:""}</div></div>
+ <div class="mcols"><div class="card"><b>Журналы для просмотра</b>${jl(jrs.filter(canReadJ))}</div>
+ <div class="card"><b>Журналы для записи и редактирования</b>${jl(wr,j=>writeNowJ(j)?"<span>можно писать сейчас</span>":staticWrite(j)?"<span>по расписанию смены</span>":"<span>исправление записей</span>")}</div></div>
+ <div class="card"><b>Мои права</b>${rights.map(x=>`<div class="hint">• <span>${x[1]}</span></div>`).join("")}</div>`}
+$("mine").onclick=e=>{const b=e.target.closest("[data-open]");if(!b)return;curJ=b.dataset.open;closed=true;pg=1;pickAt=null;tab="j";all()};
+const guessPriv=p=>{const x=(p||"").toLowerCase();if(/директор|(^|[^а-яё])гис([^а-яё]|$)|главн\S*\s+инженер/.test(x))return 4;if(/начальник\s+(цеха|подразделения|отдела|службы)|зам/.test(x))return 3;if(/^нс|начальник\s+смены/.test(x))return 2;return 1};
+let adCtx=null;
+function renderMatrix(){
+ if(!$("amat"))return;const ds=depts.length?depts:DEPT,rows=shSched.rows||[],cols=teams,cu=(schedInfo()||{}).team;
+ const at=(d,p,t)=>Object.keys(prof).filter(i=>prof[i].dept===d&&(roles[i]||{}).position===p&&(t?prof[i].team===t:!prof[i].team));
+ const cell=(d,p,t,cls)=>`<td class="${cls||""}">${at(d,p,t).map(i=>`<span class="chip2">${esc(prof[i].name)}</span>`).join("")}<button class="ghost" type="button" data-ac="1" data-d="${esc(d)}" data-p="${esc(p)}" data-t="${esc(t)}">＋</button></td>`;
+ let h=`<table class="st"><thead><tr><th>ЦЕХ</th><th>ДОЛЖНОСТЬ</th>${cols.map(t=>`<th class="${t===cu?"cur":""}"><span>Смена №</span>${esc(t)}</th>`).join("")}<th>Без смены</th></tr></thead><tbody>`;
+ ds.forEach(d=>{const rs=rows.filter(r=>r.d===d);if(!rs.length)return;
+  rs.forEach((r,k)=>{const lead=isLeadD(d);h+=`<tr${k?"":' class="zf"'}>${k?"":`<td class="zone" rowspan="${rs.length}">${esc(d)}</td>`}<td>${esc(r.p)}</td>${cols.map(t=>lead?`<td class="na"></td>`:cell(d,r.p,t,t===cu?"cur":"")).join("")}${lead?cell(d,r.p,"",""):`<td class="na"></td>`}</tr>`})});
+ $("amat").innerHTML=rows.length?h+`</tbody></table>`:`<p class="hint">Сначала задайте цеха и должности во вкладке «Состав смены».</p>`}
+$("amat").onclick=e=>{const b=e.target.closest("[data-ac]");if(!b)return;
+ adCtx={d:b.dataset.d,p:b.dataset.p,t:b.dataset.t};
+ $("adw").innerHTML=`<span>Цех:</span> <b>${esc(adCtx.d)}</b> · <span>Должность:</span> <b>${esc(adCtx.p)}</b> · ${adCtx.t?`<span>Смена №</span><b>${esc(adCtx.t)}</b>`:"<span>Без смены</span>"}`;
+ $("adf").innerHTML=FONTS.map((f,k)=>`<option value="${k}" style="font-family:'${f}'">Почерк ${k+1}</option>`).join("");
+ $("adv").innerHTML=[1,2,3,4].map(n=>`<option value="${n}">${n} — ${PRIV[n]}</option>`).join("");$("adv").value=String(guessPriv(adCtx.p));
+ ["adl","adp","adn"].forEach(i=>$(i).value="");$("adi").textContent="";$("ad").showModal()};
+$("adx").onclick=()=>$("ad").close();
+$("adg").onclick=()=>$("adp").value=genPw();
+$("adc").onclick=()=>safe(async()=>{
+ const login=$("adl").value.trim().toLowerCase(),pw=$("adp").value,name=$("adn").value.trim();
+ if(!/^[a-z0-9._-]{3,30}$/.test(login))return toast("Логин: 3–30 символов, латиница, цифры, точка, дефис, подчёркивание");
+ if(pw.length<6)return toast("Пароль должен быть не короче 6 символов");
+ if(!name)return toast("Укажите фамилию");
+ await fnCall({action:"create",login,password:pw,name,dept_id:dId(adCtx.d),team:adCtx.t||null,position:adCtx.p,privilege:+$("adv").value,font:+$("adf").value});
+ $("adi").innerHTML=`<span>Аккаунт создан.</span> <span>Логин:</span> <b>${esc(login)}</b> · <span>Пароль:</span> <b>${esc(pw)}</b> — <span>передайте человеку.</span>`;
+ ["adl","adp","adn"].forEach(i=>$(i).value="");await reload("profiles");loadLogins();renderMatrix()});
 // ---- аккаунты создаёт владелец (серверная функция create-user в Supabase)
 let LOGINS={};
 async function fnCall(b){const r=await sb.functions.invoke("create-user",{body:b});
@@ -923,15 +1025,15 @@ function openJ(id){if(!isOwner)return;jEd=id;const j=id?jrs.find(x=>x.id===id):n
  $("jn").value=j?j.name||"":"ОПЕРАТИВНЫЙ ЖУРНАЛ";$("jdp").value=j?.dept||(dept!=="*"?dept:ds[0]);$("jpg").value=j?.pages||100;
  $("tinv").value=j?.inv||"";$("tunit").value=j?.unit||"";$("tst").value=j?.start||"";$("ten").value=j?.end||"";$("jcol").value=j?.color||COLORS[0];
  $("jdel").hidden=!j;$("jsb").innerHTML=`<option value="">— без подписи —</option>`+Object.keys(prof).map(i=>`<option value="${i}">${esc(prof[i].name)}</option>`).join("");$("jsb").value=j?.signBy||"";posBox("jrp",j&&j.readPos);posBox("jep",j&&j.editPos);$("jd").showModal()}
-const posBox=(id,sel)=>{const box=$(id),ps=P();
- if(!ps.length){box.innerHTML=`<span class="hint">Сначала добавьте должности в «Управлении».</span>`;return}
- box.innerHTML=`<div class="pp"><div class="g"><input class="pps" placeholder="Поиск должности…" style="flex:1;min-width:160px"><button type="button" class="ghost" data-a="all">Все</button><button type="button" class="ghost" data-a="none">Никого</button></div><div class="ppsel"></div><div class="ppl">${ps.map((x,i)=>`<label class="chk" data-q="${esc(x.toLowerCase())}"><input type="checkbox" value="${esc(x)}"${(sel||[]).includes(x)?" checked":""}> <span class="hint">${i}</span> ${esc(x)}</label>`).join("")}</div></div>`;
- const upd=()=>{const on=[...box.querySelectorAll(".ppl input:checked")].map(i=>i.value);box.querySelector(".ppsel").innerHTML=on.length?on.map(x=>`<span class="chip2">${esc(x)} <a href="#" data-x="${esc(x)}" style="text-decoration:none">✕</a></span>`).join(" "):`<span class="hint">Никто не выбран</span>`};
- box.oninput=e=>{if(e.target.classList.contains("pps")){const q=e.target.value.trim().toLowerCase();box.querySelectorAll(".ppl label").forEach(l=>l.style.display=!q||l.dataset.q.includes(q)?"":"none")}};
- box.onchange=e=>{if(e.target.type==="checkbox")upd()};
- box.onclick=e=>{const a=e.target.closest("[data-a]");if(a){box.querySelectorAll(".ppl label").forEach(l=>{if(l.style.display!=="none")l.querySelector("input").checked=a.dataset.a==="all"});upd();return}
-  const x=e.target.closest("[data-x]");if(x){e.preventDefault();const i=[...box.querySelectorAll(".ppl input")].find(i=>i.value===x.dataset.x);if(i)i.checked=false;upd()}};
- upd()};
+const posBox=(id,sel)=>{const box=$(id),ps=P(),have=new Set((sel||[]).filter(x=>ps.includes(x)));
+ const draw=(open)=>{const rest=ps.filter(x=>!have.has(x));
+  box.innerHTML=`<div class="pp"><div class="ppsel">${[...have].map(x=>`<label class="chip2"><input type="checkbox" checked hidden value="${esc(x)}"> ${esc(x)} <a href="#" data-x="${esc(x)}" style="text-decoration:none">✕</a></label>`).join(" ")||`<span class="hint">Никто не выбран</span>`} <button type="button" class="ghost" data-plus="1">＋</button></div>
+  <div class="ppadd"${open?"":" hidden"}><input class="pps" placeholder="Поиск должности…" style="width:100%"><div class="ppl">${rest.map(x=>`<a href="#" class="ppi" data-add="${esc(x)}" data-q="${esc(x.toLowerCase())}">${esc(x)}</a>`).join("")||`<span class="hint">Все должности добавлены</span>`}</div></div></div>`};
+ draw(false);
+ box.oninput=e=>{if(e.target.classList.contains("pps")){const q=e.target.value.trim().toLowerCase();box.querySelectorAll(".ppi").forEach(l=>l.style.display=!q||l.dataset.q.includes(q)?"":"none")}};
+ box.onclick=e=>{const pl=e.target.closest("[data-plus]");if(pl){const ad=box.querySelector(".ppadd");ad.hidden=!ad.hidden;if(!ad.hidden)ad.querySelector(".pps").focus();return}
+  const ad=e.target.closest("[data-add]");if(ad){e.preventDefault();have.add(ad.dataset.add);draw(true);return}
+  const x=e.target.closest("[data-x]");if(x){e.preventDefault();have.delete(x.dataset.x);draw(false)}}};
 const pickPos=id=>[...$(id).querySelectorAll("input:checked")].map(i=>i.value);
 const jData=()=>({readPos:pickPos("jrp"),editPos:pickPos("jep"),name:$("jn").value.trim()||"Журнал",dept:$("jdp").value,pages:Math.max(1,Math.min(500,+$("jpg").value||100)),inv:$("tinv").value.trim(),unit:$("tunit").value.trim(),start:$("tst").value.trim(),end:$("ten").value.trim(),color:$("jcol").value,signBy:$("jsb").value,...jKind(),...($("joff").checked?{offshift:true}:{})});
 $("jkind").onchange=()=>{const n=$("jn").value.trim();if(!n||Object.values(KINDS).some(x=>x.t===n))$("jn").value=KINDS[$("jkind").value].t};
@@ -1002,9 +1104,9 @@ const all=()=>{
  J=jrs.find(x=>x.id===curJ)||{};title=J;
  shifts=allS.filter(x=>(x.j||"main")===curJ);entries=allE.filter(x=>(x.j||"main")===curJ);
  renderBar();curJ?renderBook():renderLib();renderUsers();
- $("lib").hidden=!!curJ||tab!=="j";$("sched").hidden=!!curJ||tab!=="c";$("roster").hidden=!!curJ||tab!=="s";$("docs").hidden=!!curJ||tab!=="d";$("accts").hidden=!!curJ||tab!=="a"||!isOwner;document.body.classList.remove("wide");if(tab!=="d")$("docs").dataset.r="";$("big").hidden=!!curJ;$("tabs").hidden=!!curJ;
- $("tabJ").classList.toggle("ghost",tab!=="j");$("tabC").classList.toggle("ghost",tab!=="c");$("tabS").classList.toggle("ghost",tab!=="s");$("tabD").classList.toggle("ghost",tab!=="d");$("tabA").hidden=!isOwner;$("tabA").classList.toggle("ghost",tab!=="a");
- renderBig();renderPres();
+ $("lib").hidden=!!curJ||tab!=="j";$("sched").hidden=!!curJ||tab!=="c";$("roster").hidden=!!curJ||tab!=="s";$("docs").hidden=!!curJ||tab!=="d";$("accts").hidden=!!curJ||tab!=="a"||!isOwner;$("mine").hidden=!!curJ||tab!=="m";document.body.classList.remove("wide");if(tab!=="d")$("docs").dataset.r="";$("big").hidden=!!curJ;$("tabs").hidden=!!curJ;
+ $("tabJ").classList.toggle("ghost",tab!=="j");$("tabC").classList.toggle("ghost",tab!=="c");$("tabS").classList.toggle("ghost",tab!=="s");$("tabD").classList.toggle("ghost",tab!=="d");$("tabM").classList.toggle("ghost",tab!=="m");$("tabA").hidden=!isOwner;$("tabA").classList.toggle("ghost",tab!=="a");
+ renderBig();renderPres();if(!curJ&&tab==="m")renderMine();
  if(!curJ&&tab==="c"&&!(sdraft&&$("sched").contains(document.activeElement)))renderSched();
  if(!curJ&&tab==="s"&&!(rDraft&&$("roster").contains(document.activeElement)))renderRoster();
  if(!curJ&&tab==="d"&&!$("docs").dataset.r){$("docs").dataset.r="1";renderDocs()}};
@@ -1017,7 +1119,7 @@ const dName=id=>((RAW.departments||[]).find(d=>d.id===id)||{}).name,dId=n=>((RAW
 const g_=o=>o||{};
 const MAP={
  profiles:r=>({name:r.full_name,sig:r.signature,sigs:(r.signatures&&r.signatures.length)?r.signatures:(r.signature?[r.signature]:[]),createdAt:tsn(r.created_at),font:r.font,avatar:r.avatar,about:r.about||"",exp:r.experience,discord:r.discord||"",team:r.team||"",deptId:r.dept_id,dept:dName(r.dept_id)||""}),
- roles:r=>({position:r.position||"",approved:!!r.approved||r.role==="owner"}),
+ roles:r=>({position:r.position||"",approved:!!r.approved||r.role==="owner",priv:r.role==="owner"?5:(+r.privilege||1)}),
  journals:r=>({deptId:r.dept_id,name:r.name,dept:dName(r.dept_id)||"",pages:r.pages,inv:r.inv||"",unit:r.unit||"",start:r.started||"",end:r.ended||"",color:r.color,signBy:r.sign_by||"",kind:r.kind||"",offshift:!!r.offshift,readPos:r.read_pos||[],editPos:r.edit_pos||[],createdAt:tsn(r.created_at),by:r.created_by}),
  shifts:r=>({team:r.team,j:r.journal_id,d:r.d,m:r.m,y:r.y,num:r.num,fh:r.fh,fm:r.fm,uh:r.uh,um:r.um,crew:r.crew||[],ink:r.ink,at:r.at_row,by:r.created_by,createdAt:tsn(r.created_at),closed:r.closed,
   handBy:r.hand_by,handName:r.hand_name,handLabel:r.hand_label,handInk:r.hand_ink,handSgV:g_(r.hand_sg).v,handSgS:g_(r.hand_sg).s,handSgX:g_(r.hand_sg).x,handSgY:g_(r.hand_sg).y,handNoSg:g_(r.hand_sg).nosg,
@@ -1064,7 +1166,7 @@ async function put(c,id,o,isSet){
  if(c==="config")return(id==="rule"||id==="schedule"||id==="site"||id.indexOf("roster")===0)?setSetting(id,o):cfgSet(id,o.list||[]);
  let t=c,row;
  if(c==="profiles"){row={};if("name"in o)row.full_name=o.name;if("sig"in o)row.signature=o.sig;if("sigs"in o&&o.sigs&&o.sigs.length){row.signatures=o.sigs;row.signature=o.sigs[0]}if("font"in o&&isOwner)row.font=o.font;if("avatar"in o)row.avatar=o.avatar;if("about"in o)row.about=o.about||null;if("discord"in o)row.discord=o.discord||null;if("exp"in o)row.experience=o.exp}
- else if(c==="roles"){t=c="profiles";row={position:o.position||null,approved:!!o.approved,team:o.team||null};if("dept"in o)row.dept_id=dId(o.dept)}
+ else if(c==="roles"){t=c="profiles";row={position:o.position||null,approved:!!o.approved,team:o.team||null};if("dept"in o)row.dept_id=dId(o.dept);if("priv"in o)row.privilege=o.priv}
  else{const cur=(c==="journals"?jrs:c==="shifts"?allS:allE).find(x=>x.id===id)||{};row=ROW[c](o,cur)}
  if(!Object.keys(row).length)return;
  let q;
@@ -1136,7 +1238,7 @@ function showReset(){$("auth").hidden=false;$("reg").hidden=true;$("app").hidden
 const TRD={
 uk:{
 "Актив сайта":"Актив сайту","Сейчас на сайте:":"Зараз на сайті:","Не в сети":"Не в мережі","никого":"нікого","(вы)":"(ви)",
-"📓 Оперативный журнал смены":"📓 Оперативний журнал зміни","Оперативный журнал смены":"Оперативний журнал зміни","Нарисуйте свою подпись (мышью или пальцем):":"Намалюйте свій підпис (мишею або пальцем):","Очистить":"Очистити","Зарегистрироваться":"Зареєструватися",
+"📓 Работа оперативной смены":"📓 Оперативний журнал зміни","Работа оперативной смены":"Оперативний журнал зміни","Нарисуйте свою подпись (мышью или пальцем):":"Намалюйте свій підпис (мишею або пальцем):","Очистить":"Очистити","Зарегистрироваться":"Зареєструватися",
 "＋ Новый журнал":"＋ Новий журнал","← К журналам":"← До журналів","+ Новая смена":"+ Нова зміна","⏭ К последней записи":"⏭ До останнього запису","⚙ Настройки журнала":"⚙ Налаштування журналу","🗑 Удаление…":"🗑 Видалення…",
 "Нажмите на свою запись или заголовок смены, чтобы изменить или удалить. Чтобы писать с определённой строки — нажмите на пустую клетку листа.":"Натисніть на свій запис або заголовок зміни, щоб змінити чи видалити. Щоб писати з певного рядка, натисніть на порожню клітинку аркуша.",
 "Режим просмотра: запись доступна только членам текущей смены.":"Режим перегляду: писати можуть лише члени поточної зміни.","Приём смены":"Прийом зміни","Подтвердить":"Підтвердити","Ручка:":"Ручка:","Время:":"Час:","сейчас":"зараз",
@@ -1179,7 +1281,7 @@ uk:{
 },
 en:{
 "Актив сайта":"Site activity","Сейчас на сайте:":"Online now:","Не в сети":"Offline","никого":"nobody","(вы)":"(you)",
-"📓 Оперативный журнал смены":"📓 Shift operations log","Оперативный журнал смены":"Shift operations log","Нарисуйте свою подпись (мышью или пальцем):":"Draw your signature (mouse or finger):","Очистить":"Clear","Зарегистрироваться":"Register",
+"📓 Работа оперативной смены":"📓 Shift operations log","Работа оперативной смены":"Shift operations log","Нарисуйте свою подпись (мышью или пальцем):":"Draw your signature (mouse or finger):","Очистить":"Clear","Зарегистрироваться":"Register",
 "＋ Новый журнал":"＋ New journal","← К журналам":"← Back to journals","+ Новая смена":"+ New shift","⏭ К последней записи":"⏭ To the latest entry","⚙ Настройки журнала":"⚙ Journal settings","🗑 Удаление…":"🗑 Deletion…",
 "Нажмите на свою запись или заголовок смены, чтобы изменить или удалить. Чтобы писать с определённой строки — нажмите на пустую клетку листа.":"Click your entry or a shift header to edit or delete it. To write from a specific row, click an empty cell on the page.",
 "Режим просмотра: запись доступна только членам текущей смены.":"View-only mode: only members of the current shift can write.","Приём смены":"Shift acceptance","Подтвердить":"Confirm","Ручка:":"Pen:","Время:":"Time:","сейчас":"now",
@@ -1240,6 +1342,8 @@ Object.assign(TRD.uk,{"Ф.И.О. и подпись записавшего про
 Object.assign(TRD.en,{"Ф.И.О. и подпись записавшего проставляются автоматически.": "The author’s name and signature are added automatically.", "Заполните хотя бы одно поле": "Fill in at least one field", "Журнал без сдачи и приёма смены": "Log without shift handover", "Смена по графику:": "Scheduled shift:", "Журнал без сдачи смены": "Log without handover"});
 Object.assign(TRD.uk,{"никого, кроме владельца": "нікого, крім власника", "· владелец сайта — всегда": "· власник сайту — завжди"});
 Object.assign(TRD.en,{"никого, кроме владельца": "nobody except the owner", "· владелец сайта — всегда": "· the site owner — always"});
+Object.assign(TRD.uk,{"Работа оперативной смены": "Робота оперативної зміни", "Мой аккаунт": "Мій акаунт", "Реестр аккаунтов по составу смены": "Реєстр акаунтів за складом зміни", "Нажмите ＋ в нужной ячейке: цех, должность и смена закрепятся за аккаунтом автоматически. Руководство — в колонке «Без смены».": "Натисніть ＋ у потрібній комірці: цех, посада й зміна закріпляться за акаунтом автоматично. Керівництво — у колонці «Без зміни».", "Без смены": "Без зміни", "по графику смен": "за графіком змін", "📁 Загрузить изображение": "📁 Завантажити зображення", "Не удалось прочитать изображение": "Не вдалося прочитати зображення", "Привилегия:": "Привілей:", "Работник": "Працівник", "Начальник смены": "Начальник зміни", "Начальник подразделения, заместитель": "Начальник підрозділу, заступник", "Руководство станции": "Керівництво станції", "Модерация сайта": "Модерація сайту", "Сейчас вы на смене": "Зараз ви на зміні", "Сейчас не ваша смена": "Зараз не ваша зміна", "Работа без смены (руководство)": "Робота без зміни (керівництво)", "Сейчас работает смена:": "Зараз працює зміна:", "Ближайшая смена:": "Найближча зміна:", "Журналы для просмотра": "Журнали для перегляду", "Журналы для записи и редактирования": "Журнали для запису й редагування", "Нет доступных журналов": "Немає доступних журналів", "Открыть": "Відкрити", "вне смены": "поза зміною", "можно писать сейчас": "можна писати зараз", "по расписанию смены": "за розкладом зміни", "исправление записей": "виправлення записів", "Мои права": "Мої права", "Просмотр сайта и доступных журналов": "Перегляд сайту й доступних журналів", "Запись в журналах, когда ваша смена на дежурстве": "Запис у журналах, коли ваша зміна на чергуванні", "Исправление ошибок в записях доступных журналов": "Виправлення помилок у записах доступних журналів", "Перестановка людей в составе смены своего подразделения": "Перестановка людей у складі зміни свого підрозділу", "Загрузка документов": "Завантаження документів", "Просмотр всех журналов своего подразделения": "Перегляд усіх журналів свого підрозділу", "Просмотр всех журналов станции": "Перегляд усіх журналів станції", "Полное управление сайтом": "Повне керування сайтом", "Нельзя удалять людей из состава — только переставлять": "Не можна видаляти людей зі складу — лише переставляти", "Все должности добавлены": "Усі посади додано", "Новый аккаунт": "Новий акаунт", "Закрыть": "Закрити", "Привилегия": "Привілей"});
+Object.assign(TRD.en,{"Работа оперативной смены": "Operational shift work", "Мой аккаунт": "My account", "Реестр аккаунтов по составу смены": "Account registry by shift roster", "Нажмите ＋ в нужной ячейке: цех, должность и смена закрепятся за аккаунтом автоматически. Руководство — в колонке «Без смены».": "Click ＋ in the right cell: shop, position and shift are assigned to the account automatically. Management goes in the “No shift” column.", "Без смены": "No shift", "по графику смен": "by the shift schedule", "📁 Загрузить изображение": "📁 Upload image", "Не удалось прочитать изображение": "Could not read the image", "Привилегия:": "Privilege:", "Работник": "Worker", "Начальник смены": "Shift chief", "Начальник подразделения, заместитель": "Division chief, deputy", "Руководство станции": "Plant management", "Модерация сайта": "Site moderation", "Сейчас вы на смене": "You are on shift now", "Сейчас не ваша смена": "It is not your shift now", "Работа без смены (руководство)": "No-shift work (management)", "Сейчас работает смена:": "Shift on duty now:", "Ближайшая смена:": "Your next shift:", "Журналы для просмотра": "Logs you can view", "Журналы для записи и редактирования": "Logs you can write in and edit", "Нет доступных журналов": "No logs available", "Открыть": "Open", "вне смены": "off-shift", "можно писать сейчас": "can write now", "по расписанию смены": "on your shift schedule", "исправление записей": "correcting entries", "Мои права": "My rights", "Просмотр сайта и доступных журналов": "View the site and available logs", "Запись в журналах, когда ваша смена на дежурстве": "Write in logs while your shift is on duty", "Исправление ошибок в записях доступных журналов": "Correct errors in entries of available logs", "Перестановка людей в составе смены своего подразделения": "Rearrange people in your division’s shift roster", "Загрузка документов": "Upload documents", "Просмотр всех журналов своего подразделения": "View all logs of your division", "Просмотр всех журналов станции": "View all plant logs", "Полное управление сайтом": "Full site control", "Нельзя удалять людей из состава — только переставлять": "You cannot remove people from the roster, only rearrange them", "Все должности добавлены": "All positions added", "Новый аккаунт": "New account", "Закрыть": "Close", "Привилегия": "Privilege"});
 const TRP=[
 [/^Журнал заполнен \((\d+) стр\.\)$/,{uk:"Журнал заповнено ($1 стор.)",en:"Journal is full ($1 pages)"}],
 [/^Журнал заполнен: записи вышли за (\d+) страниц\.$/,{uk:"Журнал заповнено: записи вийшли за $1 сторінок.",en:"Journal is full: entries exceed $1 pages."}],
@@ -1268,7 +1372,7 @@ function walk(root){if(root.nodeType===3)return doText(root);if(root.nodeType!==
  const w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);let n=root;
  do{n.nodeType===3?doText(n):doAttr(n)}while(n=w.nextNode())}
 const mo=new MutationObserver(ms=>{ms.forEach(m=>{if(m.type==="characterData")doText(m.target);else if(m.type==="attributes")doAttr(m.target);else m.addedNodes.forEach(walk)});mo.takeRecords()});
-function applyLang(){document.documentElement.lang=LANG;document.title=tr("Оперативный журнал смены");walk(document.body);
+function applyLang(){document.documentElement.lang=LANG;document.title=tr("Работа оперативной смены");walk(document.body);
  document.querySelectorAll("#lang button").forEach(b=>b.classList.toggle("ghost",b.dataset.l!==LANG))}
 document.querySelectorAll("#lang button").forEach(b=>b.onclick=()=>{LANG=b.dataset.l;localStorage.setItem("lang",LANG);applyLang();if(!$("app").hidden)all()});
 mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["placeholder","title"]});
