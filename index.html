@@ -148,21 +148,14 @@ label.r{display:flex;gap:8px;align-items:center;margin:4px 0}label.r input[type=
 #disp .dsub{font-size:12px;opacity:.85}
 #disp .dbar{height:5px;background:#8883;border-radius:3px;overflow:hidden;margin:6px 0 4px}#disp .dbar i{display:block;height:100%;background:#e07b20;transition:width .8s}
 #disp .drow{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:2px 0}#disp .drow span{opacity:.8}
-#disp .dch svg{width:100%;max-width:460px;height:auto;display:block;margin:8px 0 2px;color:var(--fg)}
-#disp .dlt{font:700 11px system-ui;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin:8px 0 2px}
-#disp .dlog{max-height:240px;overflow:auto}
-#disp .dli{padding:5px 0;border-top:1px dashed #8885;font-size:12px;line-height:1.35}#disp .dli .tm{font-weight:700;margin-right:4px}#disp .dli .ic{color:#e07b20}
-#disp .dli .who{opacity:.6;font-size:11px}#disp .dli.man .ic{color:var(--acc)}
-#disp .dnote{font-size:11px;opacity:.65;margin-top:8px}
 #disp #dmgr button{margin-top:8px;width:100%}
 #disp .dib{padding:1px 8px!important;font-size:14px!important;min-height:0!important;line-height:1.4!important}
 #disp .dflash{animation:dfl 2.6s ease-out}@keyframes dfl{0%,20%{background:#ffb34755}100%{background:transparent}}
 #dspd{max-width:440px;width:calc(100% - 24px)}#dspd .dfl{display:block;margin:8px 0}#dspd .dfl span{display:block;font-size:12px;opacity:.8;margin-bottom:2px}#dspd .dfl input,#dspd .dfl textarea{width:100%}
 @media(min-width:1280px) and (max-width:1439px){#disp{width:286px}body.hasd:not(.wide) main{margin-right:max(312px,calc((100% - 1124px)/2))}}
 @media(min-width:1440px){body.hasd:not(.wide) main{margin-right:max(338px,calc((100% - 1124px)/2))}}
-@media(max-width:1279px){#disp{position:static;width:auto;max-height:none;margin:8px 0 10px}#disp .dlog .dli:nth-child(n+4){display:none}}
+@media(max-width:1279px){#disp{position:static;width:auto;max-height:none;margin:8px 0 10px}}
 @media(min-width:760px) and (max-width:1279px){#disp{display:grid;grid-template-columns:minmax(260px,340px) 1fr;column-gap:16px}#disp .dsec+.dsec{border-top:0;margin-top:0;padding-top:0;border-left:1px solid var(--line);padding-left:14px}}
-@media(max-width:759px){#disp .dch,#disp .dnote{display:none}#disp .dlog .dli:nth-child(n+3){display:none}}
 </style></head><body><aside id="pres" hidden><div class="pt">Актив сайта</div>
  <div class="pc"><span class="dot on"></span> <span>Сейчас на сайте:</span> <b id="pcnt">0</b></div>
  <div id="plist2"></div>
@@ -1536,88 +1529,32 @@ const DSP=(()=>{
  const T={
   ru:{fT:"Частота в ОЭС",dev:"откл.",norm:"норма 50,0 ± 0,1 Гц",dT:"Диспетчер Киевэнерго",task:"Задание энергоблоку №{u}",
    down:"▼ снижение до {mw} МВт к {t} · {r} МВт/мин",up:"▲ подъём до {mw} МВт к {t} · {r} МВт/мин",steady:"■ держать нагрузку",
-   now:"по графику сейчас",hour:"план на {a}–{b}",sys:"Нагрузка энергосистемы",ch1:"Нагрузка энергосистемы, МВт",ch2:"Задание блоку, МВт",
-   log:"Распоряжения",none:"Распоряжений пока нет.",man:"ручное",give:"✎ Дать распоряжение",snd1:"Звонок включён",snd0:"Звонок выключен",
-   note:"РБМК-1000 маломаневренный: снижение ≤ {dn} МВт/мин, подъём ≤ {up} МВт/мин (после глубокой разгрузки ≤ {ux} — ксенон), не ниже {min} МВт.",
-   who:["Ковальчук В.И.","Мельник А.П.","Савченко Н.Г.","Гончаренко Л.М."],disp:"дисп.",
-   k:{dn_n:"Снизить нагрузку энергоблока №{u} до {mw} МВт к {t}. {why}",
-    why:{wd:"Ночной провал потребления.",off:"Снижение потребления в выходной день.",hol:"Праздничный день, снижение потребления."},
-    up_m:"Поднять нагрузку энергоблока №{u} до {mw} МВт к {t}. Утренний подъём потребления.",
-    dn_m:"Нагрузку энергоблока №{u} установить {mw} МВт к {t}. Низкое потребление в выходной день.",
-    dn_d:"Снизить нагрузку до {mw} МВт к {t}. Дневное снижение потребления.",
-    up_d:"Поднять нагрузку до {mw} МВт к {t}. Подготовка к вечернему максимуму.",
-    lim:"Ограничить выдачу мощности до {mw} МВт к {t}: вывод в ремонт ВЛ 330 кВ.",
-    lim_end:"ВЛ 330 кВ введена в работу. Поднять нагрузку до {mw} МВт к {t}.",
-    emerg:"Аварийное отключение энергоблока ТЭС в энергосистеме. Поднять нагрузку до {mw} МВт к {t}, далее держать до утра.",
-    hold:"Разгрузку энергоблока отложить до {t2}: недостаток мощности в энергосистеме. Держать {hv} МВт.",
-    freq:"Частота в ОЭС {f} Гц. Нагрузку держать, снижение не производить.",
-    man:"Изменить нагрузку энергоблока №{u} до {mw} МВт к {t}.",
-    man_end:"Ручное распоряжение снято. Вернуться к суточному графику: {mw} МВт к {t}.",
-    xe:" Темп подъёма не более {r} МВт/мин (ксеноновое отравление)."},
-   dlg:{t:"Распоряжение диспетчера",unit:"Энергоблок №",mw:"Мощность, МВт (пусто — только сообщение)",by:"Выполнить к (чч:мм, пусто — по допустимому темпу)",
-    txt:"Текст распоряжения (пусто — стандартный)",hrs:"Действует, часов (потом — возврат к суточному графику)",who:"Диспетчер",send:"Отдать распоряжение",
-    cancel:"Снять ручное распоряжение",close:"Закрыть",ok:"Распоряжение отдано",cl:"Ручное распоряжение снято",bad:"Мощность должна быть от {min} до {nom} МВт"}},
+   now:"по графику сейчас",give:"✎ Дать распоряжение",snd1:"Звонок включён",snd0:"Звонок выключен",
+   dlg:{t:"Распоряжение диспетчера",unit:"Энергоблок №",mw:"Мощность, МВт",by:"Выполнить к (чч:мм, пусто — по допустимому темпу)",
+    hrs:"Действует, часов (потом — возврат к суточному графику)",send:"Отдать распоряжение",cancel:"Снять ручное распоряжение",close:"Закрыть",
+    ok:"Распоряжение отдано",cl:"Ручное распоряжение снято",bad:"Мощность должна быть от 0 до {nom} МВт"}},
   uk:{fT:"Частота в ОЕС",dev:"відх.",norm:"норма 50,0 ± 0,1 Гц",dT:"Диспетчер Київенерго",task:"Завдання енергоблоку №{u}",
    down:"▼ зниження до {mw} МВт до {t} · {r} МВт/хв",up:"▲ підйом до {mw} МВт до {t} · {r} МВт/хв",steady:"■ тримати навантаження",
-   now:"за графіком зараз",hour:"план на {a}–{b}",sys:"Навантаження енергосистеми",ch1:"Навантаження енергосистеми, МВт",ch2:"Завдання блоку, МВт",
-   log:"Розпорядження",none:"Розпоряджень поки немає.",man:"ручне",give:"✎ Дати розпорядження",snd1:"Дзвінок увімкнено",snd0:"Дзвінок вимкнено",
-   note:"РБМК-1000 маломаневрений: зниження ≤ {dn} МВт/хв, підйом ≤ {up} МВт/хв (після глибокого розвантаження ≤ {ux} — ксенон), не нижче {min} МВт.",
-   who:["Ковальчук В.І.","Мельник А.П.","Савченко Н.Г.","Гончаренко Л.М."],disp:"дисп.",
-   k:{dn_n:"Знизити навантаження енергоблока №{u} до {mw} МВт до {t}. {why}",
-    why:{wd:"Нічний спад споживання.",off:"Зниження споживання у вихідний день.",hol:"Святковий день, зниження споживання."},
-    up_m:"Підняти навантаження енергоблока №{u} до {mw} МВт до {t}. Ранковий підйом споживання.",
-    dn_m:"Навантаження енергоблока №{u} встановити {mw} МВт до {t}. Низьке споживання у вихідний день.",
-    dn_d:"Знизити навантаження до {mw} МВт до {t}. Денний спад споживання.",
-    up_d:"Підняти навантаження до {mw} МВт до {t}. Підготовка до вечірнього максимуму.",
-    lim:"Обмежити видачу потужності до {mw} МВт до {t}: виведення в ремонт ПЛ 330 кВ.",
-    lim_end:"ПЛ 330 кВ введено в роботу. Підняти навантаження до {mw} МВт до {t}.",
-    emerg:"Аварійне відключення енергоблока ТЕС в енергосистемі. Підняти навантаження до {mw} МВт до {t}, далі тримати до ранку.",
-    hold:"Розвантаження енергоблока відкласти до {t2}: брак потужності в енергосистемі. Тримати {hv} МВт.",
-    freq:"Частота в ОЕС {f} Гц. Навантаження тримати, зниження не виконувати.",
-    man:"Змінити навантаження енергоблока №{u} до {mw} МВт до {t}.",
-    man_end:"Ручне розпорядження знято. Повернутися до добового графіка: {mw} МВт до {t}.",
-    xe:" Темп підйому не більше {r} МВт/хв (ксенонове отруєння)."},
-   dlg:{t:"Розпорядження диспетчера",unit:"Енергоблок №",mw:"Потужність, МВт (порожньо — лише повідомлення)",by:"Виконати до (гг:хх, порожньо — за допустимим темпом)",
-    txt:"Текст розпорядження (порожньо — стандартний)",hrs:"Діє, годин (потім — повернення до добового графіка)",who:"Диспетчер",send:"Віддати розпорядження",
-    cancel:"Зняти ручне розпорядження",close:"Закрити",ok:"Розпорядження віддано",cl:"Ручне розпорядження знято",bad:"Потужність має бути від {min} до {nom} МВт"}},
+   now:"за графіком зараз",give:"✎ Дати розпорядження",snd1:"Дзвінок увімкнено",snd0:"Дзвінок вимкнено",
+   dlg:{t:"Розпорядження диспетчера",unit:"Енергоблок №",mw:"Потужність, МВт",by:"Виконати до (гг:хх, порожньо — за допустимим темпом)",
+    hrs:"Діє, годин (потім — повернення до добового графіка)",send:"Віддати розпорядження",cancel:"Зняти ручне розпорядження",close:"Закрити",
+    ok:"Розпорядження віддано",cl:"Ручне розпорядження знято",bad:"Потужність має бути від 0 до {nom} МВт"}},
   en:{fT:"Grid frequency",dev:"dev.",norm:"standard 50.0 ± 0.1 Hz",dT:"Kyivenergo dispatcher",task:"Unit {u} setpoint",
    down:"▼ down to {mw} MW by {t} · {r} MW/min",up:"▲ up to {mw} MW by {t} · {r} MW/min",steady:"■ hold load",
-   now:"scheduled now",hour:"plan for {a}–{b}",sys:"System load",ch1:"System load, MW",ch2:"Unit setpoint, MW",
-   log:"Orders",none:"No orders yet.",man:"manual",give:"✎ Issue order",snd1:"Bell on",snd0:"Bell off",
-   note:"The RBMK-1000 is not very manoeuvrable: down ≤ {dn} MW/min, up ≤ {up} MW/min (≤ {ux} after a deep reduction — xenon), no lower than {min} MW.",
-   who:["V. Kovalchuk","A. Melnyk","N. Savchenko","L. Honcharenko"],disp:"disp.",
-   k:{dn_n:"Reduce Unit {u} load to {mw} MW by {t}. {why}",
-    why:{wd:"Night-time demand trough.",off:"Low demand on a day off.",hol:"Public holiday, low demand."},
-    up_m:"Raise Unit {u} load to {mw} MW by {t}. Morning demand rise.",
-    dn_m:"Set Unit {u} load to {mw} MW by {t}. Low demand on a day off.",
-    dn_d:"Reduce load to {mw} MW by {t}. Daytime demand dip.",
-    up_d:"Raise load to {mw} MW by {t} ahead of the evening peak.",
-    lim:"Limit output to {mw} MW by {t}: 330 kV line taken out for repair.",
-    lim_end:"330 kV line back in service. Raise load to {mw} MW by {t}.",
-    emerg:"Emergency trip of a thermal unit in the system. Raise load to {mw} MW by {t} and hold until morning.",
-    hold:"Postpone the unit load reduction until {t2}: generation shortage in the system. Hold {hv} MW.",
-    freq:"Grid frequency {f} Hz. Hold load, no reductions.",
-    man:"Change Unit {u} load to {mw} MW by {t}.",
-    man_end:"Manual order lifted. Return to the daily schedule: {mw} MW by {t}.",
-    xe:" Ramp-up no faster than {r} MW/min (xenon poisoning)."},
-   dlg:{t:"Dispatcher order",unit:"Unit No.",mw:"Power, MW (empty — message only)",by:"Complete by (hh:mm, empty — at the allowed rate)",
-    txt:"Order text (empty — standard)",hrs:"Valid for, hours (then back to the daily schedule)",who:"Dispatcher",send:"Issue order",
-    cancel:"Lift manual order",close:"Close",ok:"Order issued",cl:"Manual order lifted",bad:"Power must be between {min} and {nom} MW"}}};
+   now:"scheduled now",give:"✎ Issue order",snd1:"Bell on",snd0:"Bell off",
+   dlg:{t:"Dispatcher order",unit:"Unit No.",mw:"Power, MW",by:"Complete by (hh:mm, empty — at the allowed rate)",
+    hrs:"Valid for, hours (then back to the daily schedule)",send:"Issue order",cancel:"Lift manual order",close:"Close",
+    ok:"Order issued",cl:"Manual order lifted",bad:"Power must be between 0 and {nom} MW"}}};
  const L=()=>T[LANG]||T.ru,fill=(s,o)=>String(s).replace(/\{(\w+)\}/g,(m,k)=>o[k]!=null?o[k]:m);
  const hm=ms=>{const d=new Date(ms);return pad(d.getHours())+":"+pad(d.getMinutes())};
  const fmt=v=>Math.round(v).toLocaleString(locOf());
  const num=(v,n)=>v.toLocaleString(locOf(),{minimumFractionDigits:n,maximumFractionDigits:n});
+ const MW=()=>LANG==="en"?"MW":"МВт";
  const cfg=()=>{try{return setOf("dispatch")||{}}catch(e){return{}}};
  const unit=()=>cfg().unit||"4";
- // ручні розпорядження: зберігаються в реальному часі, переводимо в час сайту
+ // ручні розпорядження зберігаються в реальному часі, переводимо в час сайту
  const toSite=ms=>{const d=new Date(ms),y=siteYear();if(y)d.setFullYear(y);return d.getTime()};
- const manual=()=>(cfg().orders||[]).map(o=>({...o,at:toSite(o.at),by:o.by?toSite(o.by):null,until:o.until?toSite(o.until):null}));
- const who=ms=>{const l=L();return l.dT+", "+l.who[M.dispIdx(ms)]};
- function text(o){const l=L(),u=unit();
-  if(o.k==="man_info")return o.txt;
-  if(o.k==="man"&&o.txt)return o.txt;
-  let s=fill(l.k[o.k]||"",{u,mw:o.mw!=null?fmt(o.mw):"",t:o.end?hm(o.end):"",t2:o.t2?hm(o.t2):"",hv:o.hv!=null?fmt(o.hv):"",f:o.f!=null?num(o.f,2):"",why:o.why?l.k.why[o.why]:""});
-  if(o.xe)s+=fill(l.k.xe,{r:num(o.rate,1)});return s}
+ const manual=()=>(cfg().orders||[]).filter(o=>o.mw!=null).map(o=>({...o,at:toSite(o.at),by:o.by?toSite(o.by):null,until:o.until?toSite(o.until):null}));
  // ---------- частотомір Ф205 (газорозрядні індикатори) ----------
  const DG=["M20,8 C9,8 7,22 7,32 C7,42 9,56 20,56 C31,56 33,42 33,32 C33,22 31,8 20,8 Z","M13,16 L22,8 L22,56","M8,18 C8,9 14,7 20,7 C27,7 32,11 32,18 C32,30 9,38 8,56 L33,56",
   "M9,8 L31,8 L18,27 C29,26 33,34 33,41 C33,51 27,57 20,57 C13,57 8,53 7,49","M27,57 L27,8 L7,42 L34,42","M31,8 L12,8 L9,29 C12,26 16,25 20,25 C28,25 33,31 33,40 C33,50 27,57 20,57 C13,57 8,53 7,49",
@@ -1627,8 +1564,8 @@ const DSP=(()=>{
  const TX=[42,118,212,288];
  function meterSVG(){let g="";
   TX.forEach((x,i)=>{g+=`<g transform="translate(${x},26)"><rect width="62" height="82" rx="11" fill="url(#nxT)" stroke="#2a1a14" stroke-width="1.5"/><rect width="62" height="82" rx="11" fill="url(#nxM)" opacity=".75"/>`+
-   `<ellipse class="nxH" cx="31" cy="41" rx="24" ry="34" fill="#ff4a14" opacity=".26" filter="url(#nxB)"/><g transform="translate(11,9)" fill="none" stroke="#7a4630" stroke-width="1.3" opacity=".7">`+DG.map(p=>`<path d="${p}"/>`).join("")+
-   `</g><g transform="translate(11,9)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="nxL" id="nxd${i}" d="" stroke="#ffa040" stroke-width="3.2" filter="url(#nxG)"/><path class="nxC" id="nxc${i}" d="" stroke="#fff0c8" stroke-width="1.1"/></g>`+
+   `<ellipse cx="31" cy="41" rx="24" ry="34" fill="#ff4a14" opacity=".26" filter="url(#nxB)"/><g transform="translate(11,9)" fill="none" stroke="#7a4630" stroke-width="1.3" opacity=".7">`+DG.map(p=>`<path d="${p}"/>`).join("")+
+   `</g><g transform="translate(11,9)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="nxL" id="nxd${i}" d="" stroke="#ffa040" stroke-width="3.2" filter="url(#nxG)"/><path id="nxc${i}" d="" stroke="#fff0c8" stroke-width="1.1"/></g>`+
    `<rect width="62" height="82" rx="11" fill="url(#nxS)"/></g>`});
   return `<svg viewBox="0 0 400 170" role="img" aria-label="Ф205"><defs>`+
    `<linearGradient id="nxP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d98a0"/><stop offset=".55" stop-color="#6f7a83"/><stop offset="1" stop-color="#5d676f"/></linearGradient>`+
@@ -1654,90 +1591,55 @@ const DSP=(()=>{
   [0,.42].forEach(dt=>{const t0=c.currentTime+.03+dt;[[1,1,1.6],[2.76,.45,.9],[5.4,.22,.5],[8.93,.1,.3]].forEach(([r,a,dur])=>{
    const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=1180*r;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(a,t0+.004);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
    o.connect(g);g.connect(out);o.start(t0);o.stop(t0+dur+.05)})})}
- // ---------- графіки ----------
- function chart(now,at,all){const W=300,H=156,x0=now-16*36e5,x1=now+8*36e5,X=t=>((t-x0)/(x1-x0))*W;
-  const pts=[];for(let t=x0;t<=x1;t+=9e5)pts.push([t,M.psys(t)]);
-  const mn=Math.min(...pts.map(p=>p[1]))*.97,mx=Math.max(...pts.map(p=>p[1]))*1.02,Y1=v=>16+(1-(v-mn)/(mx-mn))*44;
-  const past=pts.filter(p=>p[0]<=now),fut=pts.filter(p=>p[0]>=now-9e5);
-  const pl=a=>a.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+","+Y1(p[1]).toFixed(1)).join("");
-  const area=pl(past)+`L${X(past[past.length-1][0]).toFixed(1)},62L0,62Z`;
-  const u=[];for(let t=x0;t<=now;t+=3e5)u.push([t,at(t)]);
-  const lo=Math.min(C.MIN-50,...u.map(p=>p[1]-20)),hi=C.NOM+20,Y2=v=>88+(1-(v-lo)/(hi-lo))*44;
-  const ul=u.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+","+Y2(p[1]).toFixed(1)).join("");
-  const mk=all.filter(o=>o.t>=x0&&o.mw!=null).map(o=>`<circle cx="${X(o.t).toFixed(1)}" cy="${Y2(o.cur).toFixed(1)}" r="2.6" style="fill:#e07b20"/>`).join("");
-  let tk="";const st=new Date(x0);st.setMinutes(0,0,0);for(let t=st.getTime();t<=x1;t+=36e5){const h=new Date(t).getHours();if(h%4)continue;const x=X(t);if(x<14||x>W-14)continue;
-   tk+=`<line x1="${x.toFixed(1)}" y1="14" x2="${x.toFixed(1)}" y2="134" stroke="currentColor" stroke-opacity=".12"/><text x="${x.toFixed(1)}" y="148" font-size="9" text-anchor="middle" fill="currentColor" opacity=".7">${pad(h)}:00</text>`}
-  const nx=X(now).toFixed(1),l=L();
-  return `<svg viewBox="0 0 ${W} ${H}" font-family="system-ui,sans-serif">${tk}`+
-   `<path d="${area}" style="fill:var(--acc)" fill-opacity=".16"/><path d="${pl(past)}" fill="none" style="stroke:var(--acc)" stroke-width="1.6"/><path d="${pl(fut)}" fill="none" style="stroke:var(--acc)" stroke-width="1.3" stroke-dasharray="3 3" opacity=".7"/>`+
-   `<text x="0" y="9" font-size="9" fill="currentColor" opacity=".75">${esc(l.ch1)}</text><text x="${W}" y="9" font-size="9" text-anchor="end" fill="currentColor" opacity=".6">${fmt(mx/1.02)}</text>`+
-   `<line x1="0" y1="${Y2(C.NOM).toFixed(1)}" x2="${W}" y2="${Y2(C.NOM).toFixed(1)}" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="2 3"/>`+
-   `<text x="0" y="78" font-size="9" fill="currentColor" opacity=".75">${esc(l.ch2)}</text><text x="${W}" y="78" font-size="9" text-anchor="end" fill="currentColor" opacity=".6">${C.NOM}</text>`+
-   `<path d="${ul}" fill="none" style="stroke:#e07b20" stroke-width="2"/>${mk}`+
-   `<line x1="${nx}" y1="12" x2="${nx}" y2="136" stroke="#d33" stroke-width="1.2"/></svg>`}
  // ---------- панель ----------
- let built=false,lastAct=null,lastInfo=null,lastBig=0,ch=null;
+ let built=false,lastAct=null,lastBig=0,ch=null;
  function build(){const box=$("disp");if(!box||built)return;built=true;
   box.innerHTML=`<div class="dsec"><div class="dt"><span id="dfT"></span></div><div id="f205">${meterSVG()}</div><div class="dfi" id="dfi"></div></div>`+
-   `<div class="dsec" id="dsec2"><div class="dt"><span id="ddT"></span><button id="dbell" class="ghost dib" type="button"></button></div><div id="dord"></div><div id="dch" class="dch"></div>`+
-   `<div class="dlt" id="dlT"></div><div id="dlog" class="dlog"></div><div id="dmgr"></div><div class="dnote" id="dnote"></div></div>`;
-  $("dbell").onclick=()=>{muted=!muted;try{localStorage.setItem("dspMute",muted?"1":"0")}catch(e){}ac();if(!muted)bell();big(true)};
+   `<div class="dsec" id="dsec2"><div class="dt"><span id="ddT"></span><button id="dbell" class="ghost dib" type="button"></button></div><div id="dord"></div><div id="dmgr"></div></div>`;
+  $("dbell").onclick=()=>{muted=!muted;try{localStorage.setItem("dspMute",muted?"1":"0")}catch(e){}ac();if(!muted)bell();big()};
   $("dmgr").onclick=e=>{if(e.target.closest("#dgive"))openDlg()}}
  const visible=()=>{const b=$("disp");return !!b&&!b.hidden};
  function tick(){if(!visible())return;const now=siteNow().getTime(),f=M.freq(now),l=L();setMeter(f);
   const dv=f-50,cls=Math.abs(dv)<=.1?"ok":Math.abs(dv)<=.2?"wr":"bad";
   $("dfi").innerHTML=`<span>${l.dev} <b class="${cls}">${dv>0?"+":dv<0?"−":""}${num(Math.abs(dv),2)} ${LANG==="en"?"Hz":"Гц"}</b></span><span class="hint">${l.norm}</span>`;
-  const st=M.state(now,manual());const act=st.act,aid=act?act.id:null;
-  const info=[...st.all].reverse().find(o=>o.mw==null),iid=info?info.id:null;
-  if(lastAct!==null&&aid!==lastAct){bell();flash()}else if(lastInfo!==null&&iid!==lastInfo)flash();
-  lastAct=aid;lastInfo=iid;
-  if(now-lastBig>15e3||$("dord").dataset.a!==String(aid)+String(iid))big(false,st,now)}
+  const st=M.state(now,manual()),aid=st.act?st.act.id:null;
+  if(lastAct!==null&&aid!==lastAct){bell();flash()}
+  const changed=aid!==lastAct;lastAct=aid;
+  if(changed||now-lastBig>15e3)big(st,now)}
  function flash(){const e=$("dsec2");if(!e)return;e.classList.remove("dflash");void e.offsetWidth;e.classList.add("dflash")}
- function big(force,st,now){now=now||siteNow().getTime();st=st||M.state(now,manual());lastBig=now;const l=L(),act=st.act,u=unit();
-  $("dfT").textContent=l.fT;$("ddT").textContent=l.dT;$("dlT").textContent=l.log;
+ function big(st,now){now=now||siteNow().getTime();st=st||M.state(now,manual());lastBig=now;const l=L(),act=st.act;
+  $("dfT").textContent=l.fT;$("ddT").textContent=l.dT;
   $("dbell").textContent=muted?"🔕":"🔔";$("dbell").title=muted?l.snd0:l.snd1;
   const cur=st.at(now),tgt=act?act.to:cur;
   let ramp=l.steady;if(act&&now<act.end&&Math.abs(act.to-act.from)>1)ramp=fill(act.to<act.from?l.down:l.up,{mw:fmt(act.to),t:hm(act.end),r:num(act.rate,1)});
-  const h0=new Date(now);h0.setMinutes(0,0,0);let s=0;for(let k=0;k<12;k++)s+=st.at(h0.getTime()+k*3e5+15e4);const hp=Math.round(s/12/10)*10;
-  const P=M.psys(now),P0=M.psys(now-9e5),tr=P>P0+5?"▲":P<P0-5?"▼":"■";
   const prog=act&&act.end>act.t?Math.max(0,Math.min(1,(now-act.t)/(act.end-act.t))):1;
-  $("dord").dataset.a=String(act?act.id:null)+String(([...st.all].reverse().find(o=>o.mw==null)||{}).id||null);
-  $("dord").innerHTML=`<div class="dsub">${esc(fill(l.task,{u}))}</div><div class="dbig">${fmt(tgt)} <small>${LANG==="en"?"MW":"МВт"}</small></div>`+
+  $("dord").innerHTML=`<div class="dsub">${esc(fill(l.task,{u:unit()}))}</div><div class="dbig">${fmt(tgt)} <small>${MW()}</small></div>`+
    `<div class="dsub">${esc(ramp)}</div><div class="dbar"><i style="width:${(prog*100).toFixed(0)}%"></i></div>`+
-   `<div class="drow"><span>${l.now}</span><b>${fmt(cur)} ${LANG==="en"?"MW":"МВт"}</b></div>`+
-   `<div class="drow"><span>${esc(fill(l.hour,{a:hm(h0.getTime()),b:hm(h0.getTime()+36e5).replace(/^00:/,"24:")}))}</span><b>${fmt(hp)} ${LANG==="en"?"MW":"МВт"}</b></div>`+
-   `<div class="drow"><span>${l.sys}</span><b>≈ ${fmt(Math.round(P/10)*10)} ${LANG==="en"?"MW":"МВт"} ${tr}</b></div>`;
-  $("dch").innerHTML=chart(now,st.at,st.all);
-  const items=[...st.all].reverse().slice(0,8);
-  $("dlog").innerHTML=items.length?items.map(o=>{const ic=o.mw==null?"ℹ":o.to<o.from?"▼":o.to>o.from?"▲":"■";
-   const d=new Date(o.t),dd=d.toDateString()===new Date(now).toDateString()?"":pad(d.getDate())+"."+pad(d.getMonth()+1)+" ";
-   return `<div class="dli${o.man?" man":""}"><span class="tm">${dd}${hm(o.t)}</span><span class="ic">${ic}</span> ${esc(text(o))}<div class="who">${esc(o.man?(o.who||l.dT)+" · "+l.man:who(o.t))}</div></div>`}).join(""):`<p class="hint">${l.none}</p>`;
-  $("dmgr").innerHTML=isOwner?`<button class="ghost" id="dgive" type="button">${l.give}</button>`:"";
-  $("dnote").textContent=fill(l.note,{dn:C.DN,up:C.UP,ux:num(C.UPX,1),min:C.MIN})}
+   `<div class="drow"><span>${l.now}</span><b>${fmt(cur)} ${MW()}</b></div>`;
+  $("dmgr").innerHTML=isOwner?`<button class="ghost" id="dgive" type="button">${l.give}</button>`:""}
  // ---------- ручні розпорядження (власник) ----------
  function dlg(){let d=$("dspd");if(d)return d;document.body.insertAdjacentHTML("beforeend",`<dialog id="dspd" data-ru><b id="dpT"></b>`+
   `<label class="dfl"><span id="dpU"></span><input id="dpu" maxlength="6"></label><label class="dfl"><span id="dpM"></span><input id="dpm" type="number" inputmode="numeric"></label>`+
   `<label class="dfl"><span id="dpB"></span><input id="dpb" placeholder="23:40"></label><label class="dfl"><span id="dpH"></span><input id="dph" type="number" min="0.25" step="0.25" value="4"></label>`+
-  `<label class="dfl"><span id="dpW"></span><input id="dpw"></label><label class="dfl"><span id="dpX"></span><textarea id="dpx" rows="3"></textarea></label>`+
   `<p class="hint" id="dpe"></p><div class="g"><button id="dps" type="button"></button><button class="ghost" id="dpc" type="button"></button><button class="ghost" id="dpq" type="button"></button></div></dialog>`);
   d=$("dspd");$("dpq").onclick=()=>d.close();$("dps").onclick=()=>safe(send);$("dpc").onclick=()=>safe(cancel);return d}
- function openDlg(){const d=dlg(),l=L().dlg,now=siteNow().getTime();
-  [["dpT","t"],["dpU","unit"],["dpM","mw"],["dpB","by"],["dpH","hrs"],["dpW","who"],["dpX","txt"],["dps","send"],["dpc","cancel"],["dpq","close"]].forEach(([i,k])=>$(i).textContent=l[k]);
-  $("dpu").value=unit();$("dpm").value="";$("dpb").value="";$("dpx").value="";$("dpe").textContent="";$("dpw").value=who(now);
-  $("dpc").hidden=!(cfg().orders||[]).some(o=>!o.until||o.until>Date.now());d.showModal()}
- async function save(c){await setSetting("dispatch",c);try{if(ch)ch.send({type:"broadcast",event:"upd",payload:{}})}catch(e){}lastBig=0;big(true)}
- async function send(){const l=L().dlg,c={...cfg()},real=Date.now();const mwS=$("dpm").value.trim(),mw=mwS===""?null:Math.round(+mwS);
-  if(mw!=null&&(!isFinite(mw)||mw<0||mw>C.NOM)){$("dpe").textContent=fill(l.bad,{min:0,nom:C.NOM});return}
+ function openDlg(){const d=dlg(),l=L().dlg;
+  [["dpT","t"],["dpU","unit"],["dpM","mw"],["dpB","by"],["dpH","hrs"],["dps","send"],["dpc","cancel"],["dpq","close"]].forEach(([i,k])=>$(i).textContent=l[k]);
+  $("dpu").value=unit();$("dpm").value="";$("dpb").value="";$("dpe").textContent="";
+  $("dpc").hidden=!(cfg().orders||[]).some(o=>o.mw!=null&&(!o.until||o.until>Date.now()));d.showModal()}
+ async function save(c){await setSetting("dispatch",c);try{if(ch)ch.send({type:"broadcast",event:"upd",payload:{}})}catch(e){}big()}
+ async function send(){const l=L().dlg,c={...cfg()},real=Date.now(),mw=Math.round(+$("dpm").value);
+  if($("dpm").value.trim()===""||!isFinite(mw)||mw<0||mw>C.NOM){$("dpe").textContent=fill(l.bad,{nom:C.NOM});return}
   let by=null;const m=$("dpb").value.trim().match(/^(\d{1,2}):(\d{2})$/);if(m){const d=new Date(real);d.setHours(+m[1],+m[2],0,0);if(d.getTime()<real)d.setDate(d.getDate()+1);by=d.getTime()}
   const hrs=Math.max(.25,+$("dph").value||4);
-  const orders=(c.orders||[]).filter(o=>(o.until||o.at)>real-3*864e5).map(o=>(!o.until||o.until>real)&&mw!=null&&o.mw!=null?{...o,until:real}:o);
-  orders.push({id:String(real),at:real,mw,by,until:mw==null?null:real+hrs*36e5,txt:$("dpx").value.trim(),who:$("dpw").value.trim()});
+  const orders=(c.orders||[]).filter(o=>o.mw!=null&&(o.until||o.at)>real-3*864e5).map(o=>!o.until||o.until>real?{...o,until:real}:o);
+  orders.push({id:String(real),at:real,mw,by,until:real+hrs*36e5});
   c.orders=orders;c.unit=$("dpu").value.trim()||"4";await save(c);$("dspd").close();toast(l.ok)}
- async function cancel(){const c={...cfg()},real=Date.now();c.orders=(c.orders||[]).map(o=>(!o.until||o.until>real)&&o.mw!=null?{...o,until:real}:o);await save(c);$("dspd").close();toast(L().dlg.cl)}
+ async function cancel(){const c={...cfg()},real=Date.now();c.orders=(c.orders||[]).map(o=>o.mw!=null&&(!o.until||o.until>real)?{...o,until:real}:o);await save(c);$("dspd").close();toast(L().dlg.cl)}
  // ---------- показ ----------
  function render(){const box=$("disp");if(!box)return;const show=!$("app").hidden&&!curJ;box.hidden=!show;document.body.classList.toggle("hasd",show);if(!show)return;
   build();if(!ch){try{ch=sb.channel("dispatch-bc").on("broadcast",{event:"upd"},()=>reload("settings").catch(()=>{})).subscribe()}catch(e){}}
-  lastF=null;big(true);tick()}
+  lastF=null;big();tick()}
  setInterval(()=>{try{tick()}catch(e){}},1000);
  return{render,bell}})();
 function renderDisp(){DSP.render()}
