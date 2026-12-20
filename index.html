@@ -135,6 +135,34 @@ label.r{display:flex;gap:8px;align-items:center;margin:4px 0}label.r input[type=
 .mbadge{display:inline-block;padding:6px 14px;border-radius:999px;font-weight:700}.mon{background:#1f7a46;color:#fff}.moff{background:#555;color:#eee}
 .ppadd{border:1px solid #8884;border-radius:8px;padding:6px;margin:4px 0}.ppadd .ppl{display:block;max-height:150px;overflow:auto;border:0;padding:0}.ppi{display:block;padding:5px 8px;border-radius:6px;cursor:pointer;text-decoration:none;color:inherit}.ppi:hover{background:#8883}
 #amat td{vertical-align:top}#amat .chip2{display:block;margin:2px 0}#amat .na{background:#8882}
+
+/* ---- диспетчер Київенерго і частотомір Ф205 ---- */
+#disp{position:fixed;right:14px;top:92px;width:310px;max-height:calc(100vh - 140px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px;box-shadow:0 6px 24px #0003;z-index:15;font-size:13px}
+#disp .dt{display:flex;align-items:center;justify-content:space-between;gap:6px;font:700 11px system-ui;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin:2px 0 6px}
+#disp .dsec+.dsec{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
+#f205 svg{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 2px 8px #0004}
+#f205 .nxL,#f205 #nxp{animation:nxf 3.1s infinite}@keyframes nxf{0%,100%{opacity:1}47%{opacity:.93}50%{opacity:.985}}
+#disp .dfi{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:12px;margin-top:5px}
+#disp .dfi b.ok{color:#2e9e57}#disp .dfi b.wr{color:#d68a00}#disp .dfi b.bad{color:#d33}
+#disp .dbig{font-size:30px;font-weight:800;color:var(--acc);line-height:1.15}#disp .dbig small{font-size:14px;font-weight:600;opacity:.8}
+#disp .dsub{font-size:12px;opacity:.85}
+#disp .dbar{height:5px;background:#8883;border-radius:3px;overflow:hidden;margin:6px 0 4px}#disp .dbar i{display:block;height:100%;background:#e07b20;transition:width .8s}
+#disp .drow{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:2px 0}#disp .drow span{opacity:.8}
+#disp .dch svg{width:100%;max-width:460px;height:auto;display:block;margin:8px 0 2px;color:var(--fg)}
+#disp .dlt{font:700 11px system-ui;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin:8px 0 2px}
+#disp .dlog{max-height:240px;overflow:auto}
+#disp .dli{padding:5px 0;border-top:1px dashed #8885;font-size:12px;line-height:1.35}#disp .dli .tm{font-weight:700;margin-right:4px}#disp .dli .ic{color:#e07b20}
+#disp .dli .who{opacity:.6;font-size:11px}#disp .dli.man .ic{color:var(--acc)}
+#disp .dnote{font-size:11px;opacity:.65;margin-top:8px}
+#disp #dmgr button{margin-top:8px;width:100%}
+#disp .dib{padding:1px 8px!important;font-size:14px!important;min-height:0!important;line-height:1.4!important}
+#disp .dflash{animation:dfl 2.6s ease-out}@keyframes dfl{0%,20%{background:#ffb34755}100%{background:transparent}}
+#dspd{max-width:440px;width:calc(100% - 24px)}#dspd .dfl{display:block;margin:8px 0}#dspd .dfl span{display:block;font-size:12px;opacity:.8;margin-bottom:2px}#dspd .dfl input,#dspd .dfl textarea{width:100%}
+@media(min-width:1280px) and (max-width:1439px){#disp{width:286px}body.hasd:not(.wide) main{margin-right:max(312px,calc((100% - 1124px)/2))}}
+@media(min-width:1440px){body.hasd:not(.wide) main{margin-right:max(338px,calc((100% - 1124px)/2))}}
+@media(max-width:1279px){#disp{position:static;width:auto;max-height:none;margin:8px 0 10px}#disp .dlog .dli:nth-child(n+4){display:none}}
+@media(min-width:760px) and (max-width:1279px){#disp{display:grid;grid-template-columns:minmax(260px,340px) 1fr;column-gap:16px}#disp .dsec+.dsec{border-top:0;margin-top:0;padding-top:0;border-left:1px solid var(--line);padding-left:14px}}
+@media(max-width:759px){#disp .dch,#disp .dnote{display:none}#disp .dlog .dli:nth-child(n+3){display:none}}
 </style></head><body><aside id="pres" hidden><div class="pt">Актив сайта</div>
  <div class="pc"><span class="dot on"></span> <span>Сейчас на сайте:</span> <b id="pcnt">0</b></div>
  <div id="plist2"></div>
@@ -171,6 +199,7 @@ label.r{display:flex;gap:8px;align-items:center;margin:4px 0}label.r input[type=
 </dialog>
 <div id="app" hidden>
  <div id="big" class="card"></div>
+ <aside id="disp" data-ru hidden></aside>
  <div class="g" id="tabs"><button id="tabJ" type="button">Журналы</button><button class="ghost" id="tabC" type="button">Состав смены</button><button class="ghost" id="tabS" type="button">График смен</button><button class="ghost" id="tabD" type="button">Архив</button><button class="ghost" id="tabM" type="button">Мой аккаунт</button><button class="ghost" id="tabA" type="button" hidden>Аккаунты</button><span id="clk" class="clk" data-ru></span></div>
  <div id="lib">
   <div class="g" id="depts"></div>
@@ -1129,7 +1158,7 @@ const all=()=>{
  renderBar();curJ?renderBook():renderLib();renderUsers();
  $("lib").hidden=!!curJ||tab!=="j";$("sched").hidden=!!curJ||tab!=="c";$("roster").hidden=!!curJ||tab!=="s";$("docs").hidden=!!curJ||tab!=="d";$("accts").hidden=!!curJ||tab!=="a"||!isOwner;$("mine").hidden=!!curJ||tab!=="m";document.body.classList.remove("wide");if(tab!=="d")$("docs").dataset.r="";$("big").hidden=!!curJ;$("tabs").hidden=!!curJ;
  $("tabJ").classList.toggle("ghost",tab!=="j");$("tabC").classList.toggle("ghost",tab!=="c");$("tabS").classList.toggle("ghost",tab!=="s");$("tabD").classList.toggle("ghost",tab!=="d");$("tabM").classList.toggle("ghost",tab!=="m");$("tabA").hidden=!isOwner;$("tabA").classList.toggle("ghost",tab!=="a");
- document.body.classList.toggle("wide",!!curJ);renderBig();renderPres();if(!curJ&&tab==="m")renderMine();
+ document.body.classList.toggle("wide",!!curJ);renderBig();renderPres();try{renderDisp()}catch(e){}if(!curJ&&tab==="m")renderMine();
  if(!curJ&&tab==="c"&&!(sdraft&&$("sched").contains(document.activeElement)))renderSched();
  if(!curJ&&tab==="s"&&!(rDraft&&$("roster").contains(document.activeElement)))renderRoster();
  if(!curJ&&tab==="d"&&!$("docs").dataset.r){$("docs").dataset.r="1";renderDocs()}};
@@ -1402,6 +1431,316 @@ function applyLang(){document.documentElement.lang=LANG;document.title=tr("Ра�
 document.querySelectorAll("#lang button").forEach(b=>b.onclick=()=>{LANG=b.dataset.l;localStorage.setItem("lang",LANG);applyLang();if(!$("app").hidden)all()});
 mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["placeholder","title"]});
 applyLang();tickClock();
+
+
+// ===================== MIRNIY ATOM: модель енергосистеми (диспетчер Київенерго, частота ОЕС) =====================
+// Усе детерміновано від часу сайту: кожен відвідувач у той самий момент бачить ту саму частоту й ті самі розпорядження.
+const DSPM=(()=>{
+ const C={NOM:1000,MIN:700,DN:3,UP:2,UPX:1.5,PSYS:4200,LOW:.86};
+ // NOM — номінал РБМК-1000, МВт(ел); MIN — нижня межа розвантаження; DN/UP — темп зниження/підйому, МВт/хв;
+ // UPX — темп підйому після довгого глибокого розвантаження (ксенон, ОЗР); PSYS — максимум навантаження енергосистеми, МВт.
+ const h32=(a,b)=>{let h=(a|0)^Math.imul(b|0,0x9E3779B1);h=Math.imul(h^h>>>16,0x85EBCA6B);h=Math.imul(h^h>>>13,0xC2B2AE35);return((h^h>>>16)>>>0)/4294967296};
+ const rng=s=>{let a=s>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+ const vn=(x,seed)=>{const i=Math.floor(x),f=x-i,a=h32(i,seed)*2-1,b=h32(i+1,seed)*2-1,u=f*f*(3-2*f);return a+(b-a)*u};
+ const mid=ms=>{const d=new Date(ms);d.setHours(0,0,0,0);return d};
+ const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+ const key=d=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+ const dnum=d=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+ const R=(d,salt)=>rng(key(d)*31+salt*7919);
+ // неробочі святкові дні СРСР (1977–1990)
+ const HOL=["1-1","3-8","5-1","5-2","5-9","10-7","11-7","11-8"];
+ const hol=d=>HOL.includes((d.getMonth()+1)+"-"+d.getDate());
+ const off=d=>d.getDay()===0||d.getDay()===6||hol(d);
+ // сезон: 1 — зимовий максимум (середина січня), 0 — літній мінімум
+ const seas=d=>{const j=(d-new Date(d.getFullYear(),0,1))/864e5;return .5+.5*Math.cos(2*Math.PI*(j-18)/365.25)};
+ // добові графіки споживання, частка від річного максимуму, по годинах 0..23
+ const SH={
+  ww:[.78,.73,.70,.69,.69,.72,.80,.89,.94,.95,.94,.93,.91,.91,.91,.91,.94,.99,1.00,.99,.96,.92,.88,.83],
+  sw:[.62,.57,.54,.53,.53,.55,.61,.68,.73,.75,.76,.76,.75,.75,.75,.74,.73,.72,.71,.71,.72,.75,.74,.68],
+  wo:[.76,.71,.68,.66,.65,.65,.67,.71,.76,.81,.84,.85,.85,.84,.83,.83,.86,.92,.94,.93,.91,.88,.84,.80],
+  so:[.61,.56,.53,.51,.50,.50,.52,.55,.59,.63,.66,.67,.67,.66,.65,.64,.64,.64,.65,.66,.68,.71,.70,.66]};
+ const shape=(d,i)=>{const s=seas(d),o=off(d),w=(o?SH.wo:SH.ww)[i],m=(o?SH.so:SH.sw)[i];return m+s*(w-m)};
+ const wx=d=>1+(R(d,3)()-.5)*.06; // погода дня ±3 %
+ function loadNorm(ms){const d=mid(ms),h=(ms-d)/36e5,i=Math.min(23,Math.floor(h)),f=h-i;
+  const v0=shape(d,i),v1=i<23?shape(d,i+1):shape(addD(d,1),0);
+  const w=wx(d)+(wx(addD(d,1))-wx(d))*(h/24);
+  return (v0+(v1-v0)*f)*w*(1+vn(ms/24e5,11)*.012)}
+ const psys=ms=>C.PSYS*loadNorm(ms);
+ // збурення: раптові відключення генерації в ОЕС (~2 на добу), частота провалюється і відновлюється за кілька хвилин
+ function dist(ms){const SL=3*36e5,sl=Math.floor(ms/SL);let v=0;
+  for(const k of [sl-1,sl]){const r=rng(k*977+5);if(r()<.3){const t0=k*SL+r()*SL,m=.05+r()*.12;if(ms>=t0)v+=m*Math.exp(-(ms-t0)/3e5)}}return v}
+ // частота в ОЕС: дефіцит потужності в години максимуму + повільні й швидкі коливання + збурення
+ function freq(ms){const L=loadNorm(ms),s=seas(mid(ms)),k=Math.max(0,Math.min(1.15,(L-.58)/.42));
+  let df=.03+.19*k*(.45+.55*s);
+  df+=vn(ms/6e5,21)*.035+vn(ms/1.5e5,22)*.018+vn(ms/2e4,23)*.007+(h32(Math.floor(ms/1e3),24)-.5)*.008+dist(ms);
+  const f=Math.max(49.45,Math.min(50.03,50-df));return Math.round(f*100)/100}
+ // рівні навантаження блока
+ const dayLvl=d=>{const r=R(d,4),s=seas(d);return(off(d)&&s<.4&&r()<.45)?C.NOM-100:C.NOM};
+ const nightLvl=d=>{const r=R(d,2),s=seas(d),oN=off(addD(d,1)),o=off(d);
+  let dep=.05+.17*(1-s)+(oN?.08:0)+(o?.03:0)+(r()-.5)*.06;
+  if(!oN&&s>.7&&r()<.55)dep=0; // зимовий дефіцит потужності: АЕС тримають номінал і вночі
+  let v=Math.round(C.NOM*(1-dep)/50)*50;v=Math.max(C.MIN,Math.min(C.NOM,v));if(v>C.NOM-30)v=C.NOM;
+  return Math.min(v,dayLvl(d))};
+ const T=(d,h)=>d.getTime()+Math.round(h*60)*6e4;
+ const PC={};
+ // розпорядження диспетчера на добу d
+ function planDay(d){const k=key(d);if(PC[k])return PC[k];
+  const r=R(d,1),s=seas(d),o=off(d),dN=addD(d,1),oN=off(dN),hN=hol(dN);
+  const L0=nightLvl(addD(d,-1)),DL=dayLvl(d),NL=nightLvl(d),O=[];let cur=L0,em=false;
+  const a=r(),ta=.5+r()*3;
+  if(L0<C.NOM-40&&a<.06){O.push({t:T(d,ta),k:"emerg",mw:C.NOM});cur=C.NOM;em=true}
+  const tm=o?7+r()*1.7:4.8+r()*1.3;
+  if(cur!==DL)O.push({t:T(d,tm),k:cur<DL?"up_m":"dn_m",mw:DL});
+  const x=r(),t1=r(),lv=r(),dur=r();
+  if(x<.045){const tt=9+t1*4,v=DL-(lv<.5?100:150);O.push({t:T(d,tt),k:"lim",mw:v});O.push({t:T(d,tt+3+dur*3),k:"lim_end",mw:DL})}
+  else if(x<.045+(o?.12+.35*(1-s):.04+.3*(1-s))){const tt=11+t1*2.5,v=DL-(lv<.6?50:100);O.push({t:T(d,tt),k:"dn_d",mw:v});O.push({t:T(d,Math.min(tt+2.5+dur*1.5,16.4)),k:"up_d",mw:DL})}
+  if(s>.55&&!o)for(let h=17;h<20;h+=.25){const t=T(d,h),fv=freq(t);if(fv<49.76){O.push({t,k:"freq",f:fv});break}}
+  const te0=r(),hd=r(),hdl=r();
+  if(NL<DL){let te=o?22+te0:(oN?21.4+te0*1.2:22.1+te0*1.3);
+   if(!o&&hd<.1+.15*s){const nt=Math.min(te+.75+hdl*1.25,23.9);O.push({t:T(d,te-.15),k:"hold",hv:DL,t2:T(d,nt)});te=nt}
+   O.push({t:T(d,te),k:"dn_n",mw:NL,why:hN?"hol":oN?"off":"wd"})}
+  O.forEach(x=>x.id=x.k+"@"+x.t);
+  O.sort((a,b)=>a.t-b.t);return PC[k]=O}
+ // ручні розпорядження (від власника сайту) поверх автоматичного графіка
+ function merge(auto,man,autoTarget){if(!man||!man.length)return auto;let out=auto.slice();
+  for(const m of man.slice().sort((a,b)=>a.at-b.at)){const end=m.mw==null?m.at:(m.until||Infinity);
+   if(m.mw!=null)out=out.filter(o=>(o.man&&o.k!=="man_end")||o.t<m.at||o.t>=end);
+   out.push({t:m.at,k:m.mw==null?"man_info":"man",mw:m.mw==null?undefined:m.mw,by:m.by||null,txt:m.txt||"",who:m.who||"",man:true,id:"man@"+m.id});
+   if(m.mw!=null&&isFinite(end))out.push({t:end,k:"man_end",mw:autoTarget(end),man:true,id:"manend@"+m.id})}
+  return out.sort((a,b)=>a.t-b.t)}
+ // траєкторія навантаження за розпорядженнями з часом t <= upto
+ function build(orders,t0,lvl0){const seg=[];let lowSince=lvl0<C.NOM*C.LOW?t0-6*36e5:null;
+  const at=t=>{for(let i=seg.length-1;i>=0;i--){const s=seg[i];if(s.t<=t)return t>=s.end?s.to:s.from+(s.to-s.from)*(t-s.t)/(s.end-s.t)}return lvl0};
+  for(const o of orders){o.cur=at(o.t);if(o.mw==null)continue;
+   const v=o.cur,dv=o.mw-v;let rate=dv<0?C.DN:C.UP,xe=false;
+   if(dv>0&&lowSince!=null&&o.t-lowSince>4*36e5){rate=C.UPX;xe=true}
+   let end=o.t+Math.abs(dv)/rate*6e4;end=Math.ceil(end/3e5)*3e5;if(o.by&&o.by>end)end=o.by;
+   Object.assign(o,{from:v,to:o.mw,end,rate,xe});seg.push({t:o.t,from:v,to:o.mw,end});
+   if(o.mw<C.NOM*C.LOW){if(lowSince==null)lowSince=o.t}else lowSince=null}
+  return at}
+ function state(now,man){
+  const d0=addD(mid(now),-2),t0=d0.getTime(),l0=nightLvl(addD(d0,-1));
+  let auto=[];for(let i=0;i<4;i++)auto=auto.concat(planDay(addD(d0,i)).map(o=>Object.assign({},o)));
+  const autoAt=build(auto.map(o=>Object.assign({},o)),t0,l0);
+  const autoTarget=t=>{let v=null;for(const o of auto)if(o.t<=t&&o.mw!=null)v=o.mw;return v==null?Math.round(autoAt(t)):v};
+  const all=merge(auto,man,autoTarget).filter(o=>o.t<=now);
+  const at=build(all,t0,l0);
+  let act=null;for(const o of all)if(o.mw!=null)act=o;
+  return{all,at,act,last:all[all.length-1]||null}}
+ const dispIdx=ms=>{const d=new Date(ms),h=d.getHours(),base=mid(ms);return(((dnum(base)*2+(h>=20?1:0)-(h<8?1:0))%4)+4)%4};
+ return{C,psys,loadNorm,freq,state,planDay,nightLvl,dayLvl,off,hol,seas,mid,addD,dispIdx}})();
+
+// ===================== MIRNIY ATOM: панель «Диспетчер Київенерго» і частотомір Ф205 =====================
+const DSP=(()=>{
+ const M=DSPM,C=M.C;
+ const T={
+  ru:{fT:"Частота в ОЭС",dev:"откл.",norm:"норма 50,0 ± 0,1 Гц",dT:"Диспетчер Киевэнерго",task:"Задание энергоблоку №{u}",
+   down:"▼ снижение до {mw} МВт к {t} · {r} МВт/мин",up:"▲ подъём до {mw} МВт к {t} · {r} МВт/мин",steady:"■ держать нагрузку",
+   now:"по графику сейчас",hour:"план на {a}–{b}",sys:"Нагрузка энергосистемы",ch1:"Нагрузка энергосистемы, МВт",ch2:"Задание блоку, МВт",
+   log:"Распоряжения",none:"Распоряжений пока нет.",man:"ручное",give:"✎ Дать распоряжение",snd1:"Звонок включён",snd0:"Звонок выключен",
+   note:"РБМК-1000 маломаневренный: снижение ≤ {dn} МВт/мин, подъём ≤ {up} МВт/мин (после глубокой разгрузки ≤ {ux} — ксенон), не ниже {min} МВт.",
+   who:["Ковальчук В.И.","Мельник А.П.","Савченко Н.Г.","Гончаренко Л.М."],disp:"дисп.",
+   k:{dn_n:"Снизить нагрузку энергоблока №{u} до {mw} МВт к {t}. {why}",
+    why:{wd:"Ночной провал потребления.",off:"Снижение потребления в выходной день.",hol:"Праздничный день, снижение потребления."},
+    up_m:"Поднять нагрузку энергоблока №{u} до {mw} МВт к {t}. Утренний подъём потребления.",
+    dn_m:"Нагрузку энергоблока №{u} установить {mw} МВт к {t}. Низкое потребление в выходной день.",
+    dn_d:"Снизить нагрузку до {mw} МВт к {t}. Дневное снижение потребления.",
+    up_d:"Поднять нагрузку до {mw} МВт к {t}. Подготовка к вечернему максимуму.",
+    lim:"Ограничить выдачу мощности до {mw} МВт к {t}: вывод в ремонт ВЛ 330 кВ.",
+    lim_end:"ВЛ 330 кВ введена в работу. Поднять нагрузку до {mw} МВт к {t}.",
+    emerg:"Аварийное отключение энергоблока ТЭС в энергосистеме. Поднять нагрузку до {mw} МВт к {t}, далее держать до утра.",
+    hold:"Разгрузку энергоблока отложить до {t2}: недостаток мощности в энергосистеме. Держать {hv} МВт.",
+    freq:"Частота в ОЭС {f} Гц. Нагрузку держать, снижение не производить.",
+    man:"Изменить нагрузку энергоблока №{u} до {mw} МВт к {t}.",
+    man_end:"Ручное распоряжение снято. Вернуться к суточному графику: {mw} МВт к {t}.",
+    xe:" Темп подъёма не более {r} МВт/мин (ксеноновое отравление)."},
+   dlg:{t:"Распоряжение диспетчера",unit:"Энергоблок №",mw:"Мощность, МВт (пусто — только сообщение)",by:"Выполнить к (чч:мм, пусто — по допустимому темпу)",
+    txt:"Текст распоряжения (пусто — стандартный)",hrs:"Действует, часов (потом — возврат к суточному графику)",who:"Диспетчер",send:"Отдать распоряжение",
+    cancel:"Снять ручное распоряжение",close:"Закрыть",ok:"Распоряжение отдано",cl:"Ручное распоряжение снято",bad:"Мощность должна быть от {min} до {nom} МВт"}},
+  uk:{fT:"Частота в ОЕС",dev:"відх.",norm:"норма 50,0 ± 0,1 Гц",dT:"Диспетчер Київенерго",task:"Завдання енергоблоку №{u}",
+   down:"▼ зниження до {mw} МВт до {t} · {r} МВт/хв",up:"▲ підйом до {mw} МВт до {t} · {r} МВт/хв",steady:"■ тримати навантаження",
+   now:"за графіком зараз",hour:"план на {a}–{b}",sys:"Навантаження енергосистеми",ch1:"Навантаження енергосистеми, МВт",ch2:"Завдання блоку, МВт",
+   log:"Розпорядження",none:"Розпоряджень поки немає.",man:"ручне",give:"✎ Дати розпорядження",snd1:"Дзвінок увімкнено",snd0:"Дзвінок вимкнено",
+   note:"РБМК-1000 маломаневрений: зниження ≤ {dn} МВт/хв, підйом ≤ {up} МВт/хв (після глибокого розвантаження ≤ {ux} — ксенон), не нижче {min} МВт.",
+   who:["Ковальчук В.І.","Мельник А.П.","Савченко Н.Г.","Гончаренко Л.М."],disp:"дисп.",
+   k:{dn_n:"Знизити навантаження енергоблока №{u} до {mw} МВт до {t}. {why}",
+    why:{wd:"Нічний спад споживання.",off:"Зниження споживання у вихідний день.",hol:"Святковий день, зниження споживання."},
+    up_m:"Підняти навантаження енергоблока №{u} до {mw} МВт до {t}. Ранковий підйом споживання.",
+    dn_m:"Навантаження енергоблока №{u} встановити {mw} МВт до {t}. Низьке споживання у вихідний день.",
+    dn_d:"Знизити навантаження до {mw} МВт до {t}. Денний спад споживання.",
+    up_d:"Підняти навантаження до {mw} МВт до {t}. Підготовка до вечірнього максимуму.",
+    lim:"Обмежити видачу потужності до {mw} МВт до {t}: виведення в ремонт ПЛ 330 кВ.",
+    lim_end:"ПЛ 330 кВ введено в роботу. Підняти навантаження до {mw} МВт до {t}.",
+    emerg:"Аварійне відключення енергоблока ТЕС в енергосистемі. Підняти навантаження до {mw} МВт до {t}, далі тримати до ранку.",
+    hold:"Розвантаження енергоблока відкласти до {t2}: брак потужності в енергосистемі. Тримати {hv} МВт.",
+    freq:"Частота в ОЕС {f} Гц. Навантаження тримати, зниження не виконувати.",
+    man:"Змінити навантаження енергоблока №{u} до {mw} МВт до {t}.",
+    man_end:"Ручне розпорядження знято. Повернутися до добового графіка: {mw} МВт до {t}.",
+    xe:" Темп підйому не більше {r} МВт/хв (ксенонове отруєння)."},
+   dlg:{t:"Розпорядження диспетчера",unit:"Енергоблок №",mw:"Потужність, МВт (порожньо — лише повідомлення)",by:"Виконати до (гг:хх, порожньо — за допустимим темпом)",
+    txt:"Текст розпорядження (порожньо — стандартний)",hrs:"Діє, годин (потім — повернення до добового графіка)",who:"Диспетчер",send:"Віддати розпорядження",
+    cancel:"Зняти ручне розпорядження",close:"Закрити",ok:"Розпорядження віддано",cl:"Ручне розпорядження знято",bad:"Потужність має бути від {min} до {nom} МВт"}},
+  en:{fT:"Grid frequency",dev:"dev.",norm:"standard 50.0 ± 0.1 Hz",dT:"Kyivenergo dispatcher",task:"Unit {u} setpoint",
+   down:"▼ down to {mw} MW by {t} · {r} MW/min",up:"▲ up to {mw} MW by {t} · {r} MW/min",steady:"■ hold load",
+   now:"scheduled now",hour:"plan for {a}–{b}",sys:"System load",ch1:"System load, MW",ch2:"Unit setpoint, MW",
+   log:"Orders",none:"No orders yet.",man:"manual",give:"✎ Issue order",snd1:"Bell on",snd0:"Bell off",
+   note:"The RBMK-1000 is not very manoeuvrable: down ≤ {dn} MW/min, up ≤ {up} MW/min (≤ {ux} after a deep reduction — xenon), no lower than {min} MW.",
+   who:["V. Kovalchuk","A. Melnyk","N. Savchenko","L. Honcharenko"],disp:"disp.",
+   k:{dn_n:"Reduce Unit {u} load to {mw} MW by {t}. {why}",
+    why:{wd:"Night-time demand trough.",off:"Low demand on a day off.",hol:"Public holiday, low demand."},
+    up_m:"Raise Unit {u} load to {mw} MW by {t}. Morning demand rise.",
+    dn_m:"Set Unit {u} load to {mw} MW by {t}. Low demand on a day off.",
+    dn_d:"Reduce load to {mw} MW by {t}. Daytime demand dip.",
+    up_d:"Raise load to {mw} MW by {t} ahead of the evening peak.",
+    lim:"Limit output to {mw} MW by {t}: 330 kV line taken out for repair.",
+    lim_end:"330 kV line back in service. Raise load to {mw} MW by {t}.",
+    emerg:"Emergency trip of a thermal unit in the system. Raise load to {mw} MW by {t} and hold until morning.",
+    hold:"Postpone the unit load reduction until {t2}: generation shortage in the system. Hold {hv} MW.",
+    freq:"Grid frequency {f} Hz. Hold load, no reductions.",
+    man:"Change Unit {u} load to {mw} MW by {t}.",
+    man_end:"Manual order lifted. Return to the daily schedule: {mw} MW by {t}.",
+    xe:" Ramp-up no faster than {r} MW/min (xenon poisoning)."},
+   dlg:{t:"Dispatcher order",unit:"Unit No.",mw:"Power, MW (empty — message only)",by:"Complete by (hh:mm, empty — at the allowed rate)",
+    txt:"Order text (empty — standard)",hrs:"Valid for, hours (then back to the daily schedule)",who:"Dispatcher",send:"Issue order",
+    cancel:"Lift manual order",close:"Close",ok:"Order issued",cl:"Manual order lifted",bad:"Power must be between {min} and {nom} MW"}}};
+ const L=()=>T[LANG]||T.ru,fill=(s,o)=>String(s).replace(/\{(\w+)\}/g,(m,k)=>o[k]!=null?o[k]:m);
+ const hm=ms=>{const d=new Date(ms);return pad(d.getHours())+":"+pad(d.getMinutes())};
+ const fmt=v=>Math.round(v).toLocaleString(locOf());
+ const num=(v,n)=>v.toLocaleString(locOf(),{minimumFractionDigits:n,maximumFractionDigits:n});
+ const cfg=()=>{try{return setOf("dispatch")||{}}catch(e){return{}}};
+ const unit=()=>cfg().unit||"4";
+ // ручні розпорядження: зберігаються в реальному часі, переводимо в час сайту
+ const toSite=ms=>{const d=new Date(ms),y=siteYear();if(y)d.setFullYear(y);return d.getTime()};
+ const manual=()=>(cfg().orders||[]).map(o=>({...o,at:toSite(o.at),by:o.by?toSite(o.by):null,until:o.until?toSite(o.until):null}));
+ const who=ms=>{const l=L();return l.dT+", "+l.who[M.dispIdx(ms)]};
+ function text(o){const l=L(),u=unit();
+  if(o.k==="man_info")return o.txt;
+  if(o.k==="man"&&o.txt)return o.txt;
+  let s=fill(l.k[o.k]||"",{u,mw:o.mw!=null?fmt(o.mw):"",t:o.end?hm(o.end):"",t2:o.t2?hm(o.t2):"",hv:o.hv!=null?fmt(o.hv):"",f:o.f!=null?num(o.f,2):"",why:o.why?l.k.why[o.why]:""});
+  if(o.xe)s+=fill(l.k.xe,{r:num(o.rate,1)});return s}
+ // ---------- частотомір Ф205 (газорозрядні індикатори) ----------
+ const DG=["M20,8 C9,8 7,22 7,32 C7,42 9,56 20,56 C31,56 33,42 33,32 C33,22 31,8 20,8 Z","M13,16 L22,8 L22,56","M8,18 C8,9 14,7 20,7 C27,7 32,11 32,18 C32,30 9,38 8,56 L33,56",
+  "M9,8 L31,8 L18,27 C29,26 33,34 33,41 C33,51 27,57 20,57 C13,57 8,53 7,49","M27,57 L27,8 L7,42 L34,42","M31,8 L12,8 L9,29 C12,26 16,25 20,25 C28,25 33,31 33,40 C33,50 27,57 20,57 C13,57 8,53 7,49",
+  "M30,11 C27,8 24,7 20,7 C11,7 7,19 7,33 C7,48 12,57 20,57 C28,57 33,51 33,42 C33,33 28,28 20,28 C13,28 8,33 7,38","M7,8 L33,8 L15,57",
+  "M20,31 C12,31 9,26 9,19 C9,12 13,7 20,7 C27,7 31,12 31,19 C31,26 28,31 20,31 C11,31 7,37 7,44 C7,52 13,57 20,57 C27,57 33,52 33,44 C33,37 29,31 20,31 Z",
+  "M10,53 C13,56 16,57 20,57 C29,57 33,45 33,31 C33,16 28,7 20,7 C12,7 7,13 7,22 C7,31 12,36 20,36 C27,36 32,31 33,26"];
+ const TX=[42,118,212,288];
+ function meterSVG(){let g="";
+  TX.forEach((x,i)=>{g+=`<g transform="translate(${x},26)"><rect width="62" height="82" rx="11" fill="url(#nxT)" stroke="#2a1a14" stroke-width="1.5"/><rect width="62" height="82" rx="11" fill="url(#nxM)" opacity=".75"/>`+
+   `<ellipse class="nxH" cx="31" cy="41" rx="24" ry="34" fill="#ff4a14" opacity=".26" filter="url(#nxB)"/><g transform="translate(11,9)" fill="none" stroke="#7a4630" stroke-width="1.3" opacity=".7">`+DG.map(p=>`<path d="${p}"/>`).join("")+
+   `</g><g transform="translate(11,9)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="nxL" id="nxd${i}" d="" stroke="#ffa040" stroke-width="3.2" filter="url(#nxG)"/><path class="nxC" id="nxc${i}" d="" stroke="#fff0c8" stroke-width="1.1"/></g>`+
+   `<rect width="62" height="82" rx="11" fill="url(#nxS)"/></g>`});
+  return `<svg viewBox="0 0 400 170" role="img" aria-label="Ф205"><defs>`+
+   `<linearGradient id="nxP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d98a0"/><stop offset=".55" stop-color="#6f7a83"/><stop offset="1" stop-color="#5d676f"/></linearGradient>`+
+   `<radialGradient id="nxT" cx=".5" cy=".5" r=".65"><stop offset="0" stop-color="#3a140a"/><stop offset="1" stop-color="#0d0605"/></radialGradient>`+
+   `<linearGradient id="nxS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>`+
+   `<pattern id="nxM" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0,2.5 L2.5,0 L5,2.5 L2.5,5 Z" fill="none" stroke="#7a3a20" stroke-width=".45"/></pattern>`+
+   `<filter id="nxG" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`+
+   `<filter id="nxB" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs>`+
+   `<rect width="400" height="170" rx="8" fill="url(#nxP)"/><rect x="1" y="1" width="398" height="168" rx="8" fill="none" stroke="#a9b3ba" stroke-opacity=".6"/>`+
+   `<rect x="20" y="15" width="360" height="104" rx="14" fill="#08090b" stroke="#3b434a" stroke-width="3"/><rect x="23" y="18" width="354" height="98" rx="12" fill="none" stroke="#000" stroke-width="2" opacity=".6"/>`+g+
+   `<g transform="translate(191,90)"><rect width="16" height="18" rx="3" fill="#1c0b06" stroke="#2a1a14"/><circle id="nxp" cx="8" cy="9" r="4.4" fill="#ffb347" filter="url(#nxG)"/></g>`+
+   `<text x="22" y="148" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#111">Ф205</text><text x="378" y="148" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#111">Hz</text>`+
+   `<g transform="translate(200,135)" fill="none" stroke="#151515" stroke-width="1.3"><path d="M0,-9 L9,-2.5 L5.5,8 L-5.5,8 L-9,-2.5 Z"/><path d="M-3,-4 L-3,5 M-3,0.5 L3,-4 M-1,-1 L3.5,5"/></g>`+
+   `<text x="200" y="160" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10" letter-spacing="1.2" fill="#151515">СДЕЛАНО В СССР</text></svg>`}
+ let lastF=null;
+ function setMeter(f){const s=f.toFixed(2).replace(".","");if(s===lastF)return;lastF=s;
+  for(let i=0;i<4;i++){const d=DG[+s[i]],a=document.getElementById("nxd"+i),b=document.getElementById("nxc"+i);if(a){a.setAttribute("d",d);b.setAttribute("d",d)}}}
+ // ---------- дзвінок ----------
+ let AC=null,muted=false;try{muted=localStorage.getItem("dspMute")==="1"}catch(e){}
+ const ac=()=>{try{if(!AC){const K=window.AudioContext||window.webkitAudioContext;if(K)AC=new K()}if(AC&&AC.state==="suspended")AC.resume()}catch(e){}return AC};
+ ["pointerdown","keydown"].forEach(ev=>window.addEventListener(ev,ac,{once:true,passive:true}));
+ function bell(){if(muted)return;const c=ac();if(!c||c.state!=="running")return;const out=c.createGain();out.gain.value=.22;out.connect(c.destination);
+  [0,.42].forEach(dt=>{const t0=c.currentTime+.03+dt;[[1,1,1.6],[2.76,.45,.9],[5.4,.22,.5],[8.93,.1,.3]].forEach(([r,a,dur])=>{
+   const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=1180*r;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(a,t0+.004);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+   o.connect(g);g.connect(out);o.start(t0);o.stop(t0+dur+.05)})})}
+ // ---------- графіки ----------
+ function chart(now,at,all){const W=300,H=156,x0=now-16*36e5,x1=now+8*36e5,X=t=>((t-x0)/(x1-x0))*W;
+  const pts=[];for(let t=x0;t<=x1;t+=9e5)pts.push([t,M.psys(t)]);
+  const mn=Math.min(...pts.map(p=>p[1]))*.97,mx=Math.max(...pts.map(p=>p[1]))*1.02,Y1=v=>16+(1-(v-mn)/(mx-mn))*44;
+  const past=pts.filter(p=>p[0]<=now),fut=pts.filter(p=>p[0]>=now-9e5);
+  const pl=a=>a.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+","+Y1(p[1]).toFixed(1)).join("");
+  const area=pl(past)+`L${X(past[past.length-1][0]).toFixed(1)},62L0,62Z`;
+  const u=[];for(let t=x0;t<=now;t+=3e5)u.push([t,at(t)]);
+  const lo=Math.min(C.MIN-50,...u.map(p=>p[1]-20)),hi=C.NOM+20,Y2=v=>88+(1-(v-lo)/(hi-lo))*44;
+  const ul=u.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+","+Y2(p[1]).toFixed(1)).join("");
+  const mk=all.filter(o=>o.t>=x0&&o.mw!=null).map(o=>`<circle cx="${X(o.t).toFixed(1)}" cy="${Y2(o.cur).toFixed(1)}" r="2.6" style="fill:#e07b20"/>`).join("");
+  let tk="";const st=new Date(x0);st.setMinutes(0,0,0);for(let t=st.getTime();t<=x1;t+=36e5){const h=new Date(t).getHours();if(h%4)continue;const x=X(t);if(x<14||x>W-14)continue;
+   tk+=`<line x1="${x.toFixed(1)}" y1="14" x2="${x.toFixed(1)}" y2="134" stroke="currentColor" stroke-opacity=".12"/><text x="${x.toFixed(1)}" y="148" font-size="9" text-anchor="middle" fill="currentColor" opacity=".7">${pad(h)}:00</text>`}
+  const nx=X(now).toFixed(1),l=L();
+  return `<svg viewBox="0 0 ${W} ${H}" font-family="system-ui,sans-serif">${tk}`+
+   `<path d="${area}" style="fill:var(--acc)" fill-opacity=".16"/><path d="${pl(past)}" fill="none" style="stroke:var(--acc)" stroke-width="1.6"/><path d="${pl(fut)}" fill="none" style="stroke:var(--acc)" stroke-width="1.3" stroke-dasharray="3 3" opacity=".7"/>`+
+   `<text x="0" y="9" font-size="9" fill="currentColor" opacity=".75">${esc(l.ch1)}</text><text x="${W}" y="9" font-size="9" text-anchor="end" fill="currentColor" opacity=".6">${fmt(mx/1.02)}</text>`+
+   `<line x1="0" y1="${Y2(C.NOM).toFixed(1)}" x2="${W}" y2="${Y2(C.NOM).toFixed(1)}" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="2 3"/>`+
+   `<text x="0" y="78" font-size="9" fill="currentColor" opacity=".75">${esc(l.ch2)}</text><text x="${W}" y="78" font-size="9" text-anchor="end" fill="currentColor" opacity=".6">${C.NOM}</text>`+
+   `<path d="${ul}" fill="none" style="stroke:#e07b20" stroke-width="2"/>${mk}`+
+   `<line x1="${nx}" y1="12" x2="${nx}" y2="136" stroke="#d33" stroke-width="1.2"/></svg>`}
+ // ---------- панель ----------
+ let built=false,lastAct=null,lastInfo=null,lastBig=0,ch=null;
+ function build(){const box=$("disp");if(!box||built)return;built=true;
+  box.innerHTML=`<div class="dsec"><div class="dt"><span id="dfT"></span></div><div id="f205">${meterSVG()}</div><div class="dfi" id="dfi"></div></div>`+
+   `<div class="dsec" id="dsec2"><div class="dt"><span id="ddT"></span><button id="dbell" class="ghost dib" type="button"></button></div><div id="dord"></div><div id="dch" class="dch"></div>`+
+   `<div class="dlt" id="dlT"></div><div id="dlog" class="dlog"></div><div id="dmgr"></div><div class="dnote" id="dnote"></div></div>`;
+  $("dbell").onclick=()=>{muted=!muted;try{localStorage.setItem("dspMute",muted?"1":"0")}catch(e){}ac();if(!muted)bell();big(true)};
+  $("dmgr").onclick=e=>{if(e.target.closest("#dgive"))openDlg()}}
+ const visible=()=>{const b=$("disp");return !!b&&!b.hidden};
+ function tick(){if(!visible())return;const now=siteNow().getTime(),f=M.freq(now),l=L();setMeter(f);
+  const dv=f-50,cls=Math.abs(dv)<=.1?"ok":Math.abs(dv)<=.2?"wr":"bad";
+  $("dfi").innerHTML=`<span>${l.dev} <b class="${cls}">${dv>0?"+":dv<0?"−":""}${num(Math.abs(dv),2)} ${LANG==="en"?"Hz":"Гц"}</b></span><span class="hint">${l.norm}</span>`;
+  const st=M.state(now,manual());const act=st.act,aid=act?act.id:null;
+  const info=[...st.all].reverse().find(o=>o.mw==null),iid=info?info.id:null;
+  if(lastAct!==null&&aid!==lastAct){bell();flash()}else if(lastInfo!==null&&iid!==lastInfo)flash();
+  lastAct=aid;lastInfo=iid;
+  if(now-lastBig>15e3||$("dord").dataset.a!==String(aid)+String(iid))big(false,st,now)}
+ function flash(){const e=$("dsec2");if(!e)return;e.classList.remove("dflash");void e.offsetWidth;e.classList.add("dflash")}
+ function big(force,st,now){now=now||siteNow().getTime();st=st||M.state(now,manual());lastBig=now;const l=L(),act=st.act,u=unit();
+  $("dfT").textContent=l.fT;$("ddT").textContent=l.dT;$("dlT").textContent=l.log;
+  $("dbell").textContent=muted?"🔕":"🔔";$("dbell").title=muted?l.snd0:l.snd1;
+  const cur=st.at(now),tgt=act?act.to:cur;
+  let ramp=l.steady;if(act&&now<act.end&&Math.abs(act.to-act.from)>1)ramp=fill(act.to<act.from?l.down:l.up,{mw:fmt(act.to),t:hm(act.end),r:num(act.rate,1)});
+  const h0=new Date(now);h0.setMinutes(0,0,0);let s=0;for(let k=0;k<12;k++)s+=st.at(h0.getTime()+k*3e5+15e4);const hp=Math.round(s/12/10)*10;
+  const P=M.psys(now),P0=M.psys(now-9e5),tr=P>P0+5?"▲":P<P0-5?"▼":"■";
+  const prog=act&&act.end>act.t?Math.max(0,Math.min(1,(now-act.t)/(act.end-act.t))):1;
+  $("dord").dataset.a=String(act?act.id:null)+String(([...st.all].reverse().find(o=>o.mw==null)||{}).id||null);
+  $("dord").innerHTML=`<div class="dsub">${esc(fill(l.task,{u}))}</div><div class="dbig">${fmt(tgt)} <small>${LANG==="en"?"MW":"МВт"}</small></div>`+
+   `<div class="dsub">${esc(ramp)}</div><div class="dbar"><i style="width:${(prog*100).toFixed(0)}%"></i></div>`+
+   `<div class="drow"><span>${l.now}</span><b>${fmt(cur)} ${LANG==="en"?"MW":"МВт"}</b></div>`+
+   `<div class="drow"><span>${esc(fill(l.hour,{a:hm(h0.getTime()),b:hm(h0.getTime()+36e5).replace(/^00:/,"24:")}))}</span><b>${fmt(hp)} ${LANG==="en"?"MW":"МВт"}</b></div>`+
+   `<div class="drow"><span>${l.sys}</span><b>≈ ${fmt(Math.round(P/10)*10)} ${LANG==="en"?"MW":"МВт"} ${tr}</b></div>`;
+  $("dch").innerHTML=chart(now,st.at,st.all);
+  const items=[...st.all].reverse().slice(0,8);
+  $("dlog").innerHTML=items.length?items.map(o=>{const ic=o.mw==null?"ℹ":o.to<o.from?"▼":o.to>o.from?"▲":"■";
+   const d=new Date(o.t),dd=d.toDateString()===new Date(now).toDateString()?"":pad(d.getDate())+"."+pad(d.getMonth()+1)+" ";
+   return `<div class="dli${o.man?" man":""}"><span class="tm">${dd}${hm(o.t)}</span><span class="ic">${ic}</span> ${esc(text(o))}<div class="who">${esc(o.man?(o.who||l.dT)+" · "+l.man:who(o.t))}</div></div>`}).join(""):`<p class="hint">${l.none}</p>`;
+  $("dmgr").innerHTML=isOwner?`<button class="ghost" id="dgive" type="button">${l.give}</button>`:"";
+  $("dnote").textContent=fill(l.note,{dn:C.DN,up:C.UP,ux:num(C.UPX,1),min:C.MIN})}
+ // ---------- ручні розпорядження (власник) ----------
+ function dlg(){let d=$("dspd");if(d)return d;document.body.insertAdjacentHTML("beforeend",`<dialog id="dspd" data-ru><b id="dpT"></b>`+
+  `<label class="dfl"><span id="dpU"></span><input id="dpu" maxlength="6"></label><label class="dfl"><span id="dpM"></span><input id="dpm" type="number" inputmode="numeric"></label>`+
+  `<label class="dfl"><span id="dpB"></span><input id="dpb" placeholder="23:40"></label><label class="dfl"><span id="dpH"></span><input id="dph" type="number" min="0.25" step="0.25" value="4"></label>`+
+  `<label class="dfl"><span id="dpW"></span><input id="dpw"></label><label class="dfl"><span id="dpX"></span><textarea id="dpx" rows="3"></textarea></label>`+
+  `<p class="hint" id="dpe"></p><div class="g"><button id="dps" type="button"></button><button class="ghost" id="dpc" type="button"></button><button class="ghost" id="dpq" type="button"></button></div></dialog>`);
+  d=$("dspd");$("dpq").onclick=()=>d.close();$("dps").onclick=()=>safe(send);$("dpc").onclick=()=>safe(cancel);return d}
+ function openDlg(){const d=dlg(),l=L().dlg,now=siteNow().getTime();
+  [["dpT","t"],["dpU","unit"],["dpM","mw"],["dpB","by"],["dpH","hrs"],["dpW","who"],["dpX","txt"],["dps","send"],["dpc","cancel"],["dpq","close"]].forEach(([i,k])=>$(i).textContent=l[k]);
+  $("dpu").value=unit();$("dpm").value="";$("dpb").value="";$("dpx").value="";$("dpe").textContent="";$("dpw").value=who(now);
+  $("dpc").hidden=!(cfg().orders||[]).some(o=>!o.until||o.until>Date.now());d.showModal()}
+ async function save(c){await setSetting("dispatch",c);try{if(ch)ch.send({type:"broadcast",event:"upd",payload:{}})}catch(e){}lastBig=0;big(true)}
+ async function send(){const l=L().dlg,c={...cfg()},real=Date.now();const mwS=$("dpm").value.trim(),mw=mwS===""?null:Math.round(+mwS);
+  if(mw!=null&&(!isFinite(mw)||mw<0||mw>C.NOM)){$("dpe").textContent=fill(l.bad,{min:0,nom:C.NOM});return}
+  let by=null;const m=$("dpb").value.trim().match(/^(\d{1,2}):(\d{2})$/);if(m){const d=new Date(real);d.setHours(+m[1],+m[2],0,0);if(d.getTime()<real)d.setDate(d.getDate()+1);by=d.getTime()}
+  const hrs=Math.max(.25,+$("dph").value||4);
+  const orders=(c.orders||[]).filter(o=>(o.until||o.at)>real-3*864e5).map(o=>(!o.until||o.until>real)&&mw!=null&&o.mw!=null?{...o,until:real}:o);
+  orders.push({id:String(real),at:real,mw,by,until:mw==null?null:real+hrs*36e5,txt:$("dpx").value.trim(),who:$("dpw").value.trim()});
+  c.orders=orders;c.unit=$("dpu").value.trim()||"4";await save(c);$("dspd").close();toast(l.ok)}
+ async function cancel(){const c={...cfg()},real=Date.now();c.orders=(c.orders||[]).map(o=>(!o.until||o.until>real)&&o.mw!=null?{...o,until:real}:o);await save(c);$("dspd").close();toast(L().dlg.cl)}
+ // ---------- показ ----------
+ function render(){const box=$("disp");if(!box)return;const show=!$("app").hidden&&!curJ;box.hidden=!show;document.body.classList.toggle("hasd",show);if(!show)return;
+  build();if(!ch){try{ch=sb.channel("dispatch-bc").on("broadcast",{event:"upd"},()=>reload("settings").catch(()=>{})).subscribe()}catch(e){}}
+  lastF=null;big(true);tick()}
+ setInterval(()=>{try{tick()}catch(e){}},1000);
+ return{render,bell}})();
+function renderDisp(){DSP.render()}
 
 </script><div class="rclk"><span>Реальное время:</span> <b id="rclk" data-ru></b></div>
 </main></body></html>
